@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
+    "DeeplyCriticalOrientedClique.dc12_deeply_critical",
+    "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
+    "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

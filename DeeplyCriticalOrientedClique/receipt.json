@@ -1,0 +1,1003 @@
+{
+  "status": "PASS",
+  "verify_file": "DeeplyCriticalOrientedClique/Verify.lean",
+  "declarations_verified": 8,
+  "axioms_stdout_sha256": "d91933b237169f5d76726c7420dfd0bc6a5d45c2285a8c50a0875123124bc653",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 54,
+      "kind": "nat_truncating_sub",
+      "declaration": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "snippet": "(∀ a b, A a b → ∃ φ : Fin n → Fin (n - 2), IsOrientedColoring (deleteArc A a b) (n - 2) φ)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "DeeplyCriticalOrientedClique.dc12",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "DeeplyCriticalOrientedClique.dicClique",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 4,
+    "exact_lean_claims": 4,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 4,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": "Not   (∀ (n : Nat),     instLENat.le 2 n →       DeeplyCriticalOrientedClique.IsEven n →         ∀ (A : Fin n → Fin n → Prop), Not (DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique A))",
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.dc12",
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": "∀ (k : Nat),   instLENat.le 1 k →     DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique k)",
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": "∀ (x y : Fin 12), Iff (DeeplyCriticalOrientedClique.dc12 x y) (DeeplyCriticalOrientedClique.dicClique 1 x y)",
+      "DeeplyCriticalOrientedClique.orientedColoring_lift_deleteArc": "∀ {n k : Nat} (A : Fin n → Fin n → Prop),   DeeplyCriticalOrientedClique.IsOrientedGraph A →     ∀ {a b : Fin n},       A a b →         (Exists fun φ =>             DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) k φ) →           Exists fun ψ => DeeplyCriticalOrientedClique.IsOrientedColoring A (instHAdd.hAdd k 2) ψ",
+      "DeeplyCriticalOrientedClique.deleteArc_not_colorable_below": "∀ {n : Nat} (A : Fin n → Fin n → Prop),   DeeplyCriticalOrientedClique.IsOrientedGraph A →     DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique A →       ∀ {a b : Fin n},         A a b →           ∀ (k : Nat),             instLTNat.lt k (instHSub.hSub n 2) →               Not                 (Exists fun φ =>                   DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) k φ)",
+      "DeeplyCriticalOrientedClique.absolute_of_twoDipath": "∀ {n : Nat} (A : Fin n → Fin n → Prop),   (∀ (p q : Fin n), Ne p q → Or (A p q) (Or (A q p) (Exists fun c => Or (And (A p c) (A c q)) (And (A q c) (A c p))))) →     DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique A",
+      "DeeplyCriticalOrientedClique.coloring_of_witness": "∀ {n : Nat} (A : Fin n → Fin n → Prop),   DeeplyCriticalOrientedClique.IsOrientedGraph A →     ∀ {a b x y : Fin n},       A a b →         A b x →           Not (A a x) →             Not (A x a) →               (∀ (c : Fin n), A a c → A c x → Eq c b) →                 (∀ (c : Fin n), Not (And (A x c) (A c a))) →                   A y a →                     Not (A y b) →                       Not (A b y) →                         (∀ (c : Fin n), A y c → A c b → Eq c a) →                           (∀ (c : Fin n), Not (And (A b c) (A c y))) →                             Not (A x y) →                               Exists fun φ =>                                 DeeplyCriticalOrientedClique.IsOrientedColoring                                   (DeeplyCriticalOrientedClique.deleteArc A a b) (instHSub.hSub n 2) φ"
+    },
+    "verify_axiom_queries_count": 8,
+    "trusted_definition_surface": [
+      "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.IsEven (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.IsOrientedGraph (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.dc12 (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.deleteArc (DeeplyCriticalOrientedClique.Defs)",
+      "DeeplyCriticalOrientedClique.dicClique (DeeplyCriticalOrientedClique.Defs)"
+    ],
+    "custom_definition_count": 8,
+    "spec_comparator_checked": 12,
+    "spec_comparator_theorems_checked": 4,
+    "spec_comparator_definitions_checked": 8,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": "¬∀ (n : Nat), 2 ≤ n → DeeplyCriticalOrientedClique.IsEven n → ∀ (A : Fin n → Fin n → Prop), ¬DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique A",
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.dc12",
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": "∀ (k : Nat), 1 ≤ k → DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique k)",
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": "∀ (x y : Fin 12), DeeplyCriticalOrientedClique.dc12 x y ↔ DeeplyCriticalOrientedClique.dicClique 1 x y"
+    },
+    "statement_sha256": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": "f5edeb243f2582def060e554e086b2bdf5851b40bddd0c0a95b6750da01d0e6a",
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": "f7a9ab3952637bb19da86b28d3eb142a802e559c94f122b8d1413855399c92c5",
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": "e0a09b9634dfeb5b02a44d6b46854d691950449b28e942485de155ae40edffb7",
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": "3b29134c65b0c45352c32f67ee33d2e18622a07cbfe1329fb59a770264d8e4ca"
+    },
+    "binders": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": 0,
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": 0,
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": 2,
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": 2
+    },
+    "witness_coverage": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": "inapplicable",
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": "inapplicable",
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": "required",
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": "inapplicable"
+    },
+    "nonvacuity": {
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": "True",
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": "True",
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": "∃ (k : Nat), ∃ (hk : 1 ≤ k), True",
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": "∃ (x : Fin 12), ∃ (y : Fin 12), True"
+    },
+    "witnesses": {
+      "DeeplyCriticalOrientedClique.dc12_deeply_critical": [],
+      "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one": [],
+      "DeeplyCriticalOrientedClique.dicClique_deeply_critical": [
+        "DeeplyCriticalOrientedClique.Sanity.dicClique_deeply_critical_nonvacuous"
+      ],
+      "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique": []
+    },
+    "surface": [
+      "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "DeeplyCriticalOrientedClique.deleteArc",
+      "DeeplyCriticalOrientedClique.IsOrientedColoring",
+      "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+      "DeeplyCriticalOrientedClique.IsOrientedGraph",
+      "DeeplyCriticalOrientedClique.IsEven",
+      "DeeplyCriticalOrientedClique.dc12",
+      "DeeplyCriticalOrientedClique.dicClique"
+    ],
+    "domain_model_surface": [
+      "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "DeeplyCriticalOrientedClique.deleteArc",
+      "DeeplyCriticalOrientedClique.IsOrientedColoring",
+      "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+      "DeeplyCriticalOrientedClique.IsOrientedGraph",
+      "DeeplyCriticalOrientedClique.IsEven",
+      "DeeplyCriticalOrientedClique.dc12",
+      "DeeplyCriticalOrientedClique.dicClique"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "DeeplyCriticalOrientedClique.dc12",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "DeeplyCriticalOrientedClique.dicClique",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsEven"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_isEven_five",
+        "statement": "¬DeeplyCriticalOrientedClique.IsEven 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.deleteArc",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.deleteArc_keeps_other",
+        "statement": "DeeplyCriticalOrientedClique.deleteArc DeeplyCriticalOrientedClique.Sanity.dirC5 0 1 1 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.deleteArc",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.deleteArc_removes_target",
+        "statement": "¬DeeplyCriticalOrientedClique.deleteArc DeeplyCriticalOrientedClique.Sanity.dirC5 0 1 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.dirC3"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_deeply_critical_dirC3",
+        "statement": "¬DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.Sanity.dirC3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.absolute_of_twoDipath_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (A : Fin n → Fin n → Prop), ∃ (x : ∀ (p q : Fin n), p ≠ q → A p q ∨ A q p ∨ ∃ (c : Fin n), A p c ∧ A c q ∨ A q c ∧ A c p), DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique A"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.dicClique"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical_eq_true",
+        "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique 2) = True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.no_order_two_deeply_critical_oriented_clique",
+        "statement": "∀ (A : Fin 2 → Fin 2 → Prop), ¬DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique A"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.emptyGraph5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_isAbsoluteOrientedClique_empty5",
+        "statement": "¬DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique DeeplyCriticalOrientedClique.Sanity.emptyGraph5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.dirC3"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dirC3_deeply_critical_eq_false",
+        "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.Sanity.dirC3 = False"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.dc12"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dc12_arc_0_1",
+        "statement": "DeeplyCriticalOrientedClique.dc12 0 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.dc12"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_dc12_arc_1_0",
+        "statement": "¬DeeplyCriticalOrientedClique.dc12 1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedGraph",
+          "DeeplyCriticalOrientedClique.IsOrientedColoring",
+          "DeeplyCriticalOrientedClique.deleteArc"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.coloring_of_witness_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (A : Fin n → Fin n → Prop), ∃ (x : DeeplyCriticalOrientedClique.IsOrientedGraph A), ∃ (a : Fin n), ∃ (b : Fin n), ∃ (x : Fin n), ∃ (y : Fin n), ∃ (x_1 : A a b), ∃ (x_2 : A b x), ∃ (x_3 : ¬A a x), ∃ (x_4 : ¬A x a), ∃ (x_5 : ∀ (c : Fin n), A a c → A c x → c = b), ∃ (x_6 : ∀ (c : Fin n), ¬(A x c ∧ A c a)), ∃ (x_7 : A y a), ∃ (x_8 : ¬A y b), ∃ (x_9 : ¬A b y), ∃ (x_10 : ∀ (c : Fin n), A y c → A c b → c = a), ∃ (x_11 : ∀ (c : Fin n), ¬(A b c ∧ A c y)), ∃ (x : ¬A x y), (∃ (φ : Fin n → Fin (n - 2)), DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) (n - 2) φ) ∧ n = 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedColoring",
+          "DeeplyCriticalOrientedClique.Sanity.emptyGraph5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.isOrientedColoring_empty5",
+        "statement": "DeeplyCriticalOrientedClique.IsOrientedColoring DeeplyCriticalOrientedClique.Sanity.emptyGraph5 1 fun (x : Fin 5) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dicClique_deeply_critical_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dirC5_is_deeply_critical_oriented_clique",
+        "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.Sanity.dirC5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dirC5_deeply_critical_eq_true",
+        "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.Sanity.dirC5 = True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedGraph",
+          "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+          "DeeplyCriticalOrientedClique.IsOrientedColoring",
+          "DeeplyCriticalOrientedClique.deleteArc"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.deleteArc_not_colorable_below_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (A : Fin n → Fin n → Prop), ∃ (x : DeeplyCriticalOrientedClique.IsOrientedGraph A), ∃ (x : DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique A), ∃ (a : Fin n), ∃ (b : Fin n), ∃ (x : A a b), ∃ (k : Nat), ∃ (x : k < n - 2), ¬∃ (φ : Fin n → Fin k), DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) k φ"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedGraph",
+          "DeeplyCriticalOrientedClique.Sanity.loopGraph2"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_isOrientedGraph_loopGraph2",
+        "statement": "¬DeeplyCriticalOrientedClique.IsOrientedGraph DeeplyCriticalOrientedClique.Sanity.loopGraph2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.dicClique",
+          "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_1",
+          "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_2"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2",
+        "statement": "DeeplyCriticalOrientedClique.dicClique 2 ⟨0, DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_1⟩ ⟨2, DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_2⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsEven"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.isEven_twelve",
+        "statement": "DeeplyCriticalOrientedClique.IsEven 12"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dc12_iff_dicClique_one_nonvacuous",
+        "statement": "∃ (_x : Fin 12), ∃ (_y : Fin 12), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedColoring",
+          "DeeplyCriticalOrientedClique.Sanity.dirC3"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_isOrientedColoring_dirC3_const",
+        "statement": "¬DeeplyCriticalOrientedClique.IsOrientedColoring DeeplyCriticalOrientedClique.Sanity.dirC3 1 fun (x : Fin 3) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedGraph",
+          "DeeplyCriticalOrientedClique.IsOrientedColoring",
+          "DeeplyCriticalOrientedClique.deleteArc"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.orientedColoring_lift_deleteArc_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (k : Nat), ∃ (A : Fin n → Fin n → Prop), ∃ (x : DeeplyCriticalOrientedClique.IsOrientedGraph A), ∃ (a : Fin n), ∃ (b : Fin n), ∃ (x : A a b), ∃ (x : ∃ (φ : Fin n → Fin k), DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) k φ), (∃ (ψ : Fin n → Fin (k + 2)), DeeplyCriticalOrientedClique.IsOrientedColoring A (k + 2) ψ) ∧ n = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+          "DeeplyCriticalOrientedClique.dicClique"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical",
+        "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsOrientedGraph",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.isOrientedGraph_dirC5",
+        "statement": "DeeplyCriticalOrientedClique.IsOrientedGraph DeeplyCriticalOrientedClique.Sanity.dirC5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsEven"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.isEven_twelve_eq_true",
+        "statement": "DeeplyCriticalOrientedClique.IsEven 12 = True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.dicClique",
+          "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_1",
+          "DeeplyCriticalOrientedClique.Sanity.not_dicClique_two_arc_0_3._proof_1"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.not_dicClique_two_arc_0_3",
+        "statement": "¬DeeplyCriticalOrientedClique.dicClique 2 ⟨0, DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2._proof_1⟩ ⟨3, DeeplyCriticalOrientedClique.Sanity.not_dicClique_two_arc_0_3._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+          "DeeplyCriticalOrientedClique.Sanity.dirC5"
+        ],
+        "name": "DeeplyCriticalOrientedClique.Sanity.isAbsoluteOrientedClique_dirC5",
+        "statement": "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique DeeplyCriticalOrientedClique.Sanity.dirC5"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "DeeplyCriticalOrientedClique.Sanity.absolute_of_twoDipath_nonvacuous",
+        "DeeplyCriticalOrientedClique.Sanity.coloring_of_witness_nonvacuous",
+        "DeeplyCriticalOrientedClique.Sanity.dc12_arc_0_1",
+        "DeeplyCriticalOrientedClique.Sanity.deleteArc_keeps_other",
+        "DeeplyCriticalOrientedClique.Sanity.deleteArc_not_colorable_below_nonvacuous",
+        "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2",
+        "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical",
+        "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical_eq_true",
+        "DeeplyCriticalOrientedClique.Sanity.dirC3_deeply_critical_eq_false",
+        "DeeplyCriticalOrientedClique.Sanity.dirC5_deeply_critical_eq_true",
+        "DeeplyCriticalOrientedClique.Sanity.dirC5_is_deeply_critical_oriented_clique",
+        "DeeplyCriticalOrientedClique.Sanity.isAbsoluteOrientedClique_dirC5",
+        "DeeplyCriticalOrientedClique.Sanity.isEven_twelve",
+        "DeeplyCriticalOrientedClique.Sanity.isEven_twelve_eq_true",
+        "DeeplyCriticalOrientedClique.Sanity.isOrientedColoring_empty5",
+        "DeeplyCriticalOrientedClique.Sanity.isOrientedGraph_dirC5",
+        "DeeplyCriticalOrientedClique.Sanity.orientedColoring_lift_deleteArc_nonvacuous"
+      ],
+      "negative": [
+        "DeeplyCriticalOrientedClique.Sanity.deleteArc_removes_target",
+        "DeeplyCriticalOrientedClique.Sanity.no_order_two_deeply_critical_oriented_clique",
+        "DeeplyCriticalOrientedClique.Sanity.not_dc12_arc_1_0",
+        "DeeplyCriticalOrientedClique.Sanity.not_deeply_critical_dirC3",
+        "DeeplyCriticalOrientedClique.Sanity.not_dicClique_two_arc_0_3",
+        "DeeplyCriticalOrientedClique.Sanity.not_isAbsoluteOrientedClique_empty5",
+        "DeeplyCriticalOrientedClique.Sanity.not_isEven_five",
+        "DeeplyCriticalOrientedClique.Sanity.not_isOrientedColoring_dirC3_const",
+        "DeeplyCriticalOrientedClique.Sanity.not_isOrientedGraph_loopGraph2"
+      ]
+    }
+  },
+  "target": "DeeplyCriticalOrientedClique",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DeeplyCriticalOrientedClique/Sanity.lean",
+  "source_files": 5,
+  "sources_sha256": "27bb89eab6f75f559617b780781c98c443494e18f3a3e7f68e406f4494f61f8c",
+  "per_file_sha256": {
+    "DeeplyCriticalOrientedClique.lean": "075add9e147e86780f80e5edd469d22be20b96b114936a035a6799c481550029",
+    "DeeplyCriticalOrientedClique/Basic.lean": "e55a31f361bba1aeb47c177a2e4f38aed9e5ef4b0e3a9bdf4eea7fc8b8cfa938",
+    "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b",
+    "DeeplyCriticalOrientedClique/Sanity.lean": "3a4603eb03d1c07005a775c51c3c837f1daa86a24d3bd65578a0beab90767182",
+    "DeeplyCriticalOrientedClique/Verify.lean": "0af063fb7c7696ff5bad9334268ee47b17c2886bf072a0805caa72bc786c3518"
+  },
+  "inputs_sha256": {
+    "DeeplyCriticalOrientedClique/Verify.lean": "0af063fb7c7696ff5bad9334268ee47b17c2886bf072a0805caa72bc786c3518",
+    "DeeplyCriticalOrientedClique.lean": "075add9e147e86780f80e5edd469d22be20b96b114936a035a6799c481550029",
+    "DeeplyCriticalOrientedClique/Basic.lean": "e55a31f361bba1aeb47c177a2e4f38aed9e5ef4b0e3a9bdf4eea7fc8b8cfa938",
+    "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f66093c42b9137d14b6873cfabcabe07fec7c3e8e1d010e1c48276a9e429c29f"
+  },
+  "per_file_code_signatures": {
+    "DeeplyCriticalOrientedClique.lean": {
+      "code_sha256": "600692f201307a10273b96a672b4fa9b47222c196ec76b4bb1094320087e5c3a",
+      "code_lines": 3,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DeeplyCriticalOrientedClique/Basic.lean": {
+      "code_sha256": "4d712b9237a5fcb26a24c0b81a77f9b34a27da72baccb9aeeaeceaa6975a5fe2",
+      "code_lines": 836,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "mod_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "mod_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "mod_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ],
+        [
+          810,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ],
+        [
+          831,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DeeplyCriticalOrientedClique/Defs.lean": {
+      "code_sha256": "eecd4fbf9a7c134197e58daf3b81bd8867fb74b0d4c6a007d0bb00113e06a38d",
+      "code_lines": 33,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DeeplyCriticalOrientedClique/Sanity.lean": {
+      "code_sha256": "4ad264d98b2ed2c5e372b212f2fb084066eb3494d729e8a7fd5a6405b37c2025",
+      "code_lines": 230,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DeeplyCriticalOrientedClique/Verify.lean": {
+      "code_sha256": "b9b672a6cc1a69fd15c8c7e7d94e71bfc6d3a03775c6ea2dedb864f16d788fdd",
+      "code_lines": 10,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f66093c42b9137d14b6873cfabcabe07fec7c3e8e1d010e1c48276a9e429c29f",
+    "lakefile.toml": "a7eee7a908c395c85b10e0a7fd40e1d6f755bf371c6cd32f5591b1667be971fd"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DeeplyCriticalOrientedClique.Sanity.not_isEven_five",
+      "DeeplyCriticalOrientedClique.Sanity.deleteArc_keeps_other",
+      "DeeplyCriticalOrientedClique.Sanity.deleteArc_removes_target",
+      "DeeplyCriticalOrientedClique.Sanity.not_deeply_critical_dirC3",
+      "DeeplyCriticalOrientedClique.Sanity.absolute_of_twoDipath_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical_eq_true",
+      "DeeplyCriticalOrientedClique.Sanity.no_order_two_deeply_critical_oriented_clique",
+      "DeeplyCriticalOrientedClique.Sanity.not_isAbsoluteOrientedClique_empty5",
+      "DeeplyCriticalOrientedClique.Sanity.dirC3_deeply_critical_eq_false",
+      "DeeplyCriticalOrientedClique.Sanity.dc12_arc_0_1",
+      "DeeplyCriticalOrientedClique.Sanity.not_dc12_arc_1_0",
+      "DeeplyCriticalOrientedClique.Sanity.coloring_of_witness_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.isOrientedColoring_empty5",
+      "DeeplyCriticalOrientedClique.Sanity.dicClique_deeply_critical_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.dirC5_is_deeply_critical_oriented_clique",
+      "DeeplyCriticalOrientedClique.Sanity.dirC5_deeply_critical_eq_true",
+      "DeeplyCriticalOrientedClique.Sanity.deleteArc_not_colorable_below_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.not_isOrientedGraph_loopGraph2",
+      "DeeplyCriticalOrientedClique.Sanity.dicClique_two_arc_0_2",
+      "DeeplyCriticalOrientedClique.Sanity.isEven_twelve",
+      "DeeplyCriticalOrientedClique.Sanity.dc12_iff_dicClique_one_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.not_isOrientedColoring_dirC3_const",
+      "DeeplyCriticalOrientedClique.Sanity.orientedColoring_lift_deleteArc_nonvacuous",
+      "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical",
+      "DeeplyCriticalOrientedClique.Sanity.isOrientedGraph_dirC5",
+      "DeeplyCriticalOrientedClique.Sanity.isEven_twelve_eq_true",
+      "DeeplyCriticalOrientedClique.Sanity.not_dicClique_two_arc_0_3",
+      "DeeplyCriticalOrientedClique.Sanity.isAbsoluteOrientedClique_dirC5"
+    ],
+    "nonvacuous_witnesses": 1,
+    "positive_tests": 17,
+    "negative_tests": 9,
+    "errors": []
+  },
+  "axioms_out": "DeeplyCriticalOrientedClique/axioms.out"
+}

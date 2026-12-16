@@ -1,0 +1,12 @@
+'DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeeplyCriticalOrientedClique.dc12_deeply_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeplyCriticalOrientedClique.dicClique_deeply_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeplyCriticalOrientedClique.dc12_iff_dicClique_one' depends on axioms: [propext, Quot.sound]
+'DeeplyCriticalOrientedClique.orientedColoring_lift_deleteArc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeeplyCriticalOrientedClique.deleteArc_not_colorable_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeeplyCriticalOrientedClique.absolute_of_twoDipath' depends on axioms: [propext, Quot.sound]
+'DeeplyCriticalOrientedClique.coloring_of_witness' depends on axioms: [propext, Quot.sound]

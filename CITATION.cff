@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "DeeplyCriticalOrientedClique: Pure-Kernel Lean 4 Disproof of arXiv:2103.17140v1 Conjecture 4"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+abstract: >-
+  Self-contained zero-Mathlib pure-kernel Lean 4 (v4.35.0) formalization
+  refuting Conjecture 4 of Duffy, Pavan, Sandeep, and Sen (arXiv:2103.17140v1,
+  2021), which states that a deeply critical oriented clique of order n exists
+  if and only if n is odd, n >= 5, and n != 7. The formal target is the
+  even-order exclusion that this equivalence implies: no deeply critical
+  oriented clique of even order n with 2 <= n exists (the guard 2 <= n belongs
+  to the formal target, not to the source sentence). Proves four statements compared locally with the Challenge specification
+  (3 main results — two theorems and the refutation corollary — plus
+  1 supporting identification) in Solution.lean and the
+  DeeplyCriticalOrientedClique library with zero sorry in
+  Solution.lean and the library, zero native_decide, and standard axioms
+  {propext, Classical.choice, Quot.sound} only: for every k >= 1, the
+  right-Cayley digraph Cay(Dic_{2k+1}, {r, r^2, ..., r^k, s}) of the dicyclic
+  group Dic_{2k+1} is a deeply critical oriented clique of even order 8k + 4
+  (starting with the 12-vertex counterexample dc12 at k = 1). Generated and
+  checked by AI systems. No human mathematician has yet refereed the proof.

@@ -1,0 +1,104 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+      "type": "{n : Nat} → (Fin n → Fin n → Prop) → Prop",
+      "value": "fun {n : Nat} (A : Fin n → Fin n → Prop) =>\n  ∀ (k : Nat), k < n → ¬∃ (φ : Fin n → Fin k), DeeplyCriticalOrientedClique.IsOrientedColoring A k φ"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "type": "{n : Nat} → (Fin n → Fin n → Prop) → Prop",
+      "value": "fun {n : Nat} (A : Fin n → Fin n → Prop) =>\n  DeeplyCriticalOrientedClique.IsOrientedGraph A ∧\n    DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique A ∧\n      ∀ (a b : Fin n),\n        A a b →\n          ∃ (φ : Fin n → Fin (n - 2)),\n            DeeplyCriticalOrientedClique.IsOrientedColoring (DeeplyCriticalOrientedClique.deleteArc A a b) (n - 2) φ"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.IsEven",
+      "type": "Nat → Prop",
+      "value": "fun (n : Nat) => ∃ (m : Nat), n = m + m"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.IsOrientedColoring",
+      "type": "{n : Nat} → (Fin n → Fin n → Prop) → (k : Nat) → (Fin n → Fin k) → Prop",
+      "value": "fun {n : Nat} (A : Fin n → Fin n → Prop) (k : Nat) (φ : Fin n → Fin k) =>\n  (∀ (x y : Fin n), A x y → φ x ≠ φ y) ∧ ∀ (x y u v : Fin n), A x y → A u v → φ x = φ v → φ y ≠ φ u"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.IsOrientedGraph",
+      "type": "{n : Nat} → (Fin n → Fin n → Prop) → Prop",
+      "value": "fun {n : Nat} (A : Fin n → Fin n → Prop) => (∀ (x : Fin n), ¬A x x) ∧ ∀ (x y : Fin n), A x y → ¬A y x"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.dc12",
+      "type": "Fin 12 → Fin 12 → Prop",
+      "value": "fun (x y : Fin 12) =>\n  ↑x < 6 ∧ ↑y < 6 ∧ ↑y = (↑x + 1) % 6 ∨\n    ↑x < 6 ∧ ↑y = ↑x + 6 ∨ 6 ≤ ↑x ∧ ↑y < 6 ∧ ↑y = (↑x + 3) % 6 ∨ 6 ≤ ↑x ∧ 6 ≤ ↑y ∧ ↑x % 6 = (↑y + 1) % 6",
+      "value_typed": "fun (x y : Fin 12) =>\n  (↑x : Nat) < 6 ∧ (↑y : Nat) < 6 ∧ (↑y : Nat) = ((↑x : Nat) + 1) % 6 ∨\n    (↑x : Nat) < 6 ∧ (↑y : Nat) = (↑x : Nat) + 6 ∨\n      6 ≤ (↑x : Nat) ∧ (↑y : Nat) < 6 ∧ (↑y : Nat) = ((↑x : Nat) + 3) % 6 ∨\n        6 ≤ (↑x : Nat) ∧ 6 ≤ (↑y : Nat) ∧ (↑x : Nat) % 6 = ((↑y : Nat) + 1) % 6"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.deleteArc",
+      "type": "{n : Nat} → (Fin n → Fin n → Prop) → Fin n → Fin n → Fin n → Fin n → Prop",
+      "value": "fun {n : Nat} (A : Fin n → Fin n → Prop) (a b x y : Fin n) => A x y ∧ ¬(x = a ∧ y = b)"
+    },
+    {
+      "kind": "def",
+      "name": "DeeplyCriticalOrientedClique.dicClique",
+      "type": "(k : Nat) → Fin (8 * k + 4) → Fin (8 * k + 4) → Prop",
+      "value": "fun (k : Nat) (x y : Fin (8 * k + 4)) =>\n  have M := 4 * k + 2;\n  have m := 2 * k + 1;\n  (↑x < M ∧ ↑y < M ∧ ∃ (t : Nat), 1 ≤ t ∧ t ≤ k ∧ ↑y = (↑x + t) % M) ∨\n    ↑x < M ∧ ↑y = ↑x + M ∨\n      M ≤ ↑x ∧ ↑y < M ∧ ↑y = (↑x + m) % M ∨ M ≤ ↑x ∧ M ≤ ↑y ∧ ∃ (t : Nat), 1 ≤ t ∧ t ≤ k ∧ ↑x % M = (↑y + t) % M",
+      "value_typed": "fun (k : Nat) (x y : Fin (8 * k + 4)) =>\n  have M := 4 * k + 2;\n  have m := 2 * k + 1;\n  ((↑x : Nat) < M ∧ (↑y : Nat) < M ∧ ∃ (t : Nat), 1 ≤ t ∧ t ≤ k ∧ (↑y : Nat) = ((↑x : Nat) + t) % M) ∨\n    (↑x : Nat) < M ∧ (↑y : Nat) = (↑x : Nat) + M ∨\n      M ≤ (↑x : Nat) ∧ (↑y : Nat) < M ∧ (↑y : Nat) = ((↑x : Nat) + m) % M ∨\n        M ≤ (↑x : Nat) ∧ M ≤ (↑y : Nat) ∧ ∃ (t : Nat), 1 ≤ t ∧ t ≤ k ∧ (↑x : Nat) % M = ((↑y : Nat) + t) % M"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "DeeplyCriticalOrientedClique.dc12",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "DeeplyCriticalOrientedClique.dicClique",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "DeeplyCriticalOrientedClique.dc12_deeply_critical",
+      "statement": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique DeeplyCriticalOrientedClique.dc12",
+      "statement_sha256": "f7a9ab3952637bb19da86b28d3eb142a802e559c94f122b8d1413855399c92c5"
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one",
+      "statement": "∀ (x y : Fin 12), DeeplyCriticalOrientedClique.dc12 x y ↔ DeeplyCriticalOrientedClique.dicClique 1 x y",
+      "statement_sha256": "3b29134c65b0c45352c32f67ee33d2e18622a07cbfe1329fb59a770264d8e4ca"
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
+      "statement": "∀ (k : Nat), 1 ≤ k → DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique k)",
+      "statement_sha256": "e0a09b9634dfeb5b02a44d6b46854d691950449b28e942485de155ae40edffb7"
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
+      "statement": "¬∀ (n : Nat), 2 ≤ n → DeeplyCriticalOrientedClique.IsEven n → ∀ (A : Fin n → Fin n → Prop), ¬DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique A",
+      "statement_sha256": "f5edeb243f2582def060e554e086b2bdf5851b40bddd0c0a95b6750da01d0e6a"
+    }
+  ]
+}

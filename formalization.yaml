@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 4 of arXiv:2103.17140v1 (Even-Order Deeply Critical Oriented Cliques)"
+  description: "Duffy, Pavan, Sandeep, and Sen (arXiv:2103.17140v1, Conjecture 4) conjectured that a deeply critical oriented clique of order n exists if and only if n is odd, n >= 5, and n != 7, ruling out all even orders. This self-contained zero-Mathlib pure-kernel Lean 4 package disproves Conjecture 4 with an infinite family of even-order counterexamples. For every integer k >= 1, the right-Cayley digraph G_k = Cay(Dic_{2k+1}, {r, r^2, ..., r^k, s}) of the dicyclic group Dic_{2k+1} is a deeply critical oriented clique of even order 8k + 4 (12, 20, 28, 36, ...), starting at the explicit 12-vertex counterexample dc12 = G_1. Minimality among even orders below 12 is not claimed. All 4 compared theorems (3 main results — two theorems and the refutation corollary — plus 1 supporting identification) are proved with zero sorry in the proofs, zero native_decide, and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C20", "05C25"]
+
+sources:
+  - title: "Disproof of Conjecture 4 of arXiv:2103.17140v1 (Even-Order Deeply Critical Oriented Cliques)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+    relationship: other
+    author_endorsement: participated
+    note: "Archive record and source claim ledger stating all 4 compared Lean 4 theorems (3 main results — two theorems and the refutation corollary — plus 1 supporting identification), proved with standard axioms only, zero sorry in Solution.lean and the library (outside Challenge.lean's 4 intentional Comparator placeholders), and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On Deeply Critical Oriented Cliques"
+    authors:
+      - "Christopher Duffy"
+      - "Pavan P D"
+      - "R. B. Sandeep"
+      - "Sagnik Sen"
+    id: "https://arxiv.org/abs/2103.17140v1"
+    type: paper
+    location: "https://arxiv.org/abs/2103.17140v1"
+    relationship: other
+    author_endorsement: n/a
+    note: "arXiv:2103.17140v1 (31 Mar 2021) read in full: Section 1 definitions (oriented graph, oriented k-coloring, absolute oriented clique, deeply critical oriented clique), Conjecture 4, Theorem 3 (odd orders), and Theorem 5 (no even-order deeply critical circulant oriented cliques). This package refutes Conjecture 4 as stated in that version."
+  - title: "On deeply critical oriented cliques"
+    authors:
+      - "Christopher Duffy"
+      - "Pavan P D"
+      - "R. B. Sandeep"
+      - "Sagnik Sen"
+    id: "https://doi.org/10.1002/jgt.22953"
+    type: paper
+    location: "https://doi.org/10.1002/jgt.22953"
+    relationship: other
+    author_endorsement: n/a
+    note: "Published journal version in Journal of Graph Theory 104(1), 150-159 (2023), Zbl 1522.05111 (litsearch C2). Scholar abstract, zbMATH metadata, and companion code rbsandeep/dcoc inspected; paywalled PDF not read."
+  - title: "On deeply critical oriented graphs"
+    authors:
+      - "O. V. Borodin"
+      - "D. Fon-Der-Flaass"
+      - "A. V. Kostochka"
+      - "A. Raspaud"
+      - "E. Sopena"
+    id: "https://doi.org/10.1006/jctb.2000.1984"
+    type: paper
+    location: "https://doi.org/10.1006/jctb.2000.1984"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C3): J. Combin. Theory Ser. B 81(1), 150-155 (2001), Zbl 1025.05024; introduces deeply critical oriented graphs and odd-order family 2*3^m - 1; zbMATH review read; full text not read."
+  - title: "Large planar (n,m)-cliques"
+    authors:
+      - "S. Bandopadhyay"
+      - "S. Sen"
+      - "S. Taruni"
+    id: "https://arxiv.org/abs/2409.05678"
+    type: paper
+    location: "https://arxiv.org/abs/2409.05678"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C4): arXiv:2409.05678 (2024), main.tex line 274 inspected; cites Borodin et al. (2001) and Duffy et al. (2023) without any even-order construction."
+  - title: "On fundamental results for pushable homomorphisms of oriented graphs"
+    authors:
+      - "T. Das"
+      - "S. Sen"
+      - "S. Taruni"
+    id: "https://arxiv.org/abs/2310.07227"
+    type: paper
+    location: "https://arxiv.org/abs/2310.07227"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C5): arXiv:2310.07227 (2023) / doi:10.1007/978-3-032-17156-6_12 (2026); mentions deeply critical oriented graphs only as background."
+  - title: "The oriented relative clique number of triangle-free planar graphs is 10"
+    authors:
+      - "S. S. Das"
+      - "S. Nandi"
+      - "S. Sen"
+    id: "https://arxiv.org/abs/2208.10188"
+    type: paper
+    location: "https://arxiv.org/abs/2208.10188"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C6): arXiv:2208.10188 (2022); mentions Borodin et al. (2001) only in historical background."
+  - title: "On coloring parameters of triangle-free planar (n,m)-graphs"
+    authors:
+      - "S. Nandi"
+      - "S. Sen"
+      - "S. Taruni"
+    id: "https://doi.org/10.1007/s00373-024-02851-z"
+    type: paper
+    location: "https://doi.org/10.1007/s00373-024-02851-z"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background citation: Graphs and Combinatorics 40(6) (2024), Article 117, arXiv:2306.08052, doi:10.1007/s00373-024-02851-z; distinct from arXiv:2208.10188 (Das, Nandi, Sen)."
+  - title: "Counting the minimum number of arcs in an oriented graph having weak diameter 2"
+    authors:
+      - "S. Das"
+      - "K. K. Dey"
+      - "Pavan P D"
+      - "S. Sen"
+    id: "https://arxiv.org/abs/2304.00742v2"
+    type: paper
+    location: "https://arxiv.org/abs/2304.00742v2"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background citation: arXiv:2304.00742v2 (2024), full PDF read; cites deeply critical oriented graphs as background; no even-order example."
+
+related_formalizations: []
+
+status:
+  scope: "Disproves arXiv:2103.17140v1 Conjecture 4 by refuting its even-order consequence (the formal target: no deeply critical oriented clique of even order n with 2 <= n exists) in self-contained zero-Mathlib pure-kernel Lean 4 (v4.35.0) via the infinite dicyclic Cayley family dicClique k = Cay(Dic_{2k+1}, {r, ..., r^k, s}) of even order 8k + 4 for all k >= 1 (with dc12 = dicClique 1 of order 12). All 4 compared declarations in Challenge.lean / Solution.lean / comparator.json (not_no_even_deeply_critical_oriented_clique, dc12_deeply_critical, dicClique_deeply_critical, dc12_iff_dicClique_one) are proved unconditionally with zero sorry in Solution.lean and the library (outside Challenge.lean's 4 intentional Comparator placeholders), zero native_decide, and standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "AI systems"
+      models: []
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+    - method: agent
+      framework: "AI systems (statement-fidelity audit)"
+      models: []
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local sandboxed seats"
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: human operator curated the repository; AI systems performed mathematical discovery, Lean 4 formalization, and automated statement-fidelity assessment; the Lean 4 kernel (v4.35.0) checked all proofs mechanically. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Colors are 0, ..., k - 1 (Fin k) instead of 1, ..., k. IsEven n is defined as ∃ m, n = m + m (definitionally identical to Mathlib Even). Deep criticality is formalized via existence of an oriented (n - 2)-coloring of G - ab for an absolute oriented clique (χ_o(G) = n), which is equivalent to χ_o(G - ab) = n - 2 because deleting one arc lowers χ_o by at most 2 (Section 1 of the source). The formal target is the even-order exclusion implied by the forward direction of Conjecture 4, not the full equivalence; its guard 2 <= n is a feature of the formal target (the source sentence states no lower bound) and excludes the vacuous even case n = 0. A witness at an even order n >= 2 refutes Conjecture 4."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via DeeplyCriticalOrientedClique/Verify.lean (8 explicitly listed declarations: 4 compared theorems plus 4 public supporting lemmas; Solution.lean and the library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 4 intentional Palomar Comparator sorry placeholders). Automated statement-fidelity assessment documented in DeeplyCriticalOrientedClique/fidelity.json examined all 4 compared theorem statements, definitions, hypothesis-satisfiability witnesses, and footgun checks (matching all 4 of 4 compared statements). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "DeeplyCriticalOrientedClique"
+  theorems:
+    - name: "not_no_even_deeply_critical_oriented_clique"
+      informal: "It is false that no deeply critical oriented clique of even order n >= 2 exists (arXiv:2103.17140v1 Conjecture 4)."
+    - name: "dc12_deeply_critical"
+      informal: "The explicit 12-vertex oriented graph dc12 is a deeply critical oriented clique of even order 12."
+    - name: "dicClique_deeply_critical"
+      informal: "For every k >= 1, the dicyclic right-Cayley digraph Cay(Dic_{2k+1}, {r, r^2, ..., r^k, s}) of even order 8k + 4 is a deeply critical oriented clique."
+    - name: "dc12_iff_dicClique_one"
+      informal: "The explicit 12-vertex counterexample dc12 coincides vertex-for-vertex with dicClique 1."
