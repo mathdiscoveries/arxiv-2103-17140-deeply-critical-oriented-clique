@@ -18,12 +18,12 @@ sources:
   - title: "Disproof of Conjecture 4 of arXiv:2103.17140v1 (Even-Order Deeply Critical Oriented Cliques)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+    id: "https://doi.org/10.5281/zenodo.25316552"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+    location: "https://doi.org/10.5281/zenodo.25316552"
     relationship: other
     author_endorsement: participated
-    note: "Archive record and source claim ledger stating all 4 compared Lean 4 theorems (3 main results — two theorems and the refutation corollary — plus 1 supporting identification), proved with standard axioms only, zero sorry in Solution.lean and the library (outside Challenge.lean's 4 intentional Comparator placeholders), and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Archive record and source claim ledger stating all 4 compared Lean 4 theorems (3 main results — two theorems and the refutation corollary — plus 1 supporting identification), proved with standard axioms only, zero sorry in Solution.lean and the library (outside Challenge.lean's 4 intentional Comparator placeholders), and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique."
   - title: "On Deeply Critical Oriented Cliques"
     authors:
       - "Christopher Duffy"
