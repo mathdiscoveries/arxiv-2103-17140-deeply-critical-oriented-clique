@@ -25,3 +25,4 @@ abstract: >-
   group Dic_{2k+1} is a deeply critical oriented clique of even order 8k + 4
   (starting with the 12-vertex counterexample dc12 at k = 1). Generated and
   checked by AI systems. No human mathematician has yet refereed the proof.
+repository-code: "https://github.com/mathdiscoveries/arxiv-2103-17140-deeply-critical-oriented-clique"

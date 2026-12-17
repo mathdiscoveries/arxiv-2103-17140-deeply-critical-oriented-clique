@@ -45,13 +45,15 @@ All 4 declarations below are compared in `Challenge.lean` / `Solution.lean` / `c
 4. **`DeeplyCriticalOrientedClique.dc12_iff_dicClique_one`** (supporting identification): `dc12` coincides vertex-for-vertex
    with `dicClique 1`.
 
-**Proof idea.** Left multiplication in $\mathrm{Dic}_{2k+1}$ is an automorphism of `dicClique k`,
-reducing orientedness, the 2-dipath clique property (hence $\chi_o(G_k) = 8k + 4$ by finite
-pigeonhole), and arc deletion to the outgoing arcs from the identity: $1 \to r^t$ ($1 \le t \le k$)
-and $1 \to s$. Each base arc admits closed-form local deletion witnesses $(x, y)$ —
-$(r^t s, r^{2k+1} s)$ for $1 \to r^t$, and $(r^{4k+1} s, r^{4k+1})$ for $1 \to s$ — such that
-merging $x \to a$ and $y \to b$ compresses `Fin (8k + 4)` into a valid oriented `(8k + 2)`-coloring
-of $G_k - ab$ (`DeeplyCriticalOrientedClique/Basic.lean`).
+**Proof idea.** Left multiplication in $\mathrm{Dic}_{2k+1}$ is an automorphism of `dicClique k`:
+it reduces orientedness to adjacency at the identity (`dicAdj_oriented`), reduces the 2-dipath
+clique property (hence $\chi_o(G_k) = 8k + 4$ by finite pigeonhole) to checking every vertex
+distinct from the identity (`dicAdj_twoDipath_from_one`), and reduces arc deletion to the two
+kinds of outgoing arcs from the identity: $1 \to r^t$ ($1 \le t \le k$) and $1 \to s$. Each base
+arc admits closed-form local deletion witnesses $(x, y)$ — $(r^t s, r^{2k+1} s)$ for $1 \to r^t$,
+and $(r^{4k+1} s, r^{4k+1})$ for $1 \to s$ — such that merging $x \to a$ and $y \to b$ compresses
+`Fin (8k + 4)` into a valid oriented `(8k + 2)`-coloring of $G_k - ab$
+(`DeeplyCriticalOrientedClique/Basic.lean`).
 
 All 4 compared theorems (3 main results and 1 supporting identification) are proved with `0 sorry` outside `Challenge.lean`, `0 native_decide`,
 and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) only (`dc12_iff_dicClique_one`
