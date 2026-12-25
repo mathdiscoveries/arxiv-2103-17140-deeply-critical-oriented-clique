@@ -1,0 +1,667 @@
+{
+  "checks": [
+    {
+      "detail": "24 True",
+      "name": "witness_box_output",
+      "ok": true
+    },
+    {
+      "detail": "k <= 3",
+      "name": "dicyclic_group_axioms",
+      "ok": true
+    },
+    {
+      "detail": "faithful 2x2 rep k <= 8",
+      "name": "dicyclic_matrix_normal_form",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k1",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k1",
+      "ok": true
+    },
+    {
+      "detail": "n=12",
+      "name": "oriented_k1",
+      "ok": true
+    },
+    {
+      "detail": "{2}",
+      "name": "outdeg_k1",
+      "ok": true
+    },
+    {
+      "detail": "24",
+      "name": "arc_count_k1",
+      "ok": true
+    },
+    {
+      "detail": "24 adjacent, 42 by a 2-dipath",
+      "name": "two_dipath_cover_k1",
+      "ok": true
+    },
+    {
+      "detail": "24 arcs, 0 failures",
+      "name": "deletion_witnesses_k1",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k2",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k2",
+      "ok": true
+    },
+    {
+      "detail": "n=20",
+      "name": "oriented_k2",
+      "ok": true
+    },
+    {
+      "detail": "{3}",
+      "name": "outdeg_k2",
+      "ok": true
+    },
+    {
+      "detail": "60",
+      "name": "arc_count_k2",
+      "ok": true
+    },
+    {
+      "detail": "60 adjacent, 130 by a 2-dipath",
+      "name": "two_dipath_cover_k2",
+      "ok": true
+    },
+    {
+      "detail": "60 arcs, 0 failures",
+      "name": "deletion_witnesses_k2",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k3",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k3",
+      "ok": true
+    },
+    {
+      "detail": "n=28",
+      "name": "oriented_k3",
+      "ok": true
+    },
+    {
+      "detail": "{4}",
+      "name": "outdeg_k3",
+      "ok": true
+    },
+    {
+      "detail": "112",
+      "name": "arc_count_k3",
+      "ok": true
+    },
+    {
+      "detail": "112 adjacent, 266 by a 2-dipath",
+      "name": "two_dipath_cover_k3",
+      "ok": true
+    },
+    {
+      "detail": "112 arcs, 0 failures",
+      "name": "deletion_witnesses_k3",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k4",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k4",
+      "ok": true
+    },
+    {
+      "detail": "n=36",
+      "name": "oriented_k4",
+      "ok": true
+    },
+    {
+      "detail": "{5}",
+      "name": "outdeg_k4",
+      "ok": true
+    },
+    {
+      "detail": "180",
+      "name": "arc_count_k4",
+      "ok": true
+    },
+    {
+      "detail": "180 adjacent, 450 by a 2-dipath",
+      "name": "two_dipath_cover_k4",
+      "ok": true
+    },
+    {
+      "detail": "180 arcs, 0 failures",
+      "name": "deletion_witnesses_k4",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k5",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k5",
+      "ok": true
+    },
+    {
+      "detail": "n=44",
+      "name": "oriented_k5",
+      "ok": true
+    },
+    {
+      "detail": "{6}",
+      "name": "outdeg_k5",
+      "ok": true
+    },
+    {
+      "detail": "264",
+      "name": "arc_count_k5",
+      "ok": true
+    },
+    {
+      "detail": "264 adjacent, 682 by a 2-dipath",
+      "name": "two_dipath_cover_k5",
+      "ok": true
+    },
+    {
+      "detail": "264 arcs, 0 failures",
+      "name": "deletion_witnesses_k5",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k6",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k6",
+      "ok": true
+    },
+    {
+      "detail": "n=52",
+      "name": "oriented_k6",
+      "ok": true
+    },
+    {
+      "detail": "{7}",
+      "name": "outdeg_k6",
+      "ok": true
+    },
+    {
+      "detail": "364",
+      "name": "arc_count_k6",
+      "ok": true
+    },
+    {
+      "detail": "364 adjacent, 962 by a 2-dipath",
+      "name": "two_dipath_cover_k6",
+      "ok": true
+    },
+    {
+      "detail": "364 arcs, 0 failures",
+      "name": "deletion_witnesses_k6",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k7",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k7",
+      "ok": true
+    },
+    {
+      "detail": "n=60",
+      "name": "oriented_k7",
+      "ok": true
+    },
+    {
+      "detail": "{8}",
+      "name": "outdeg_k7",
+      "ok": true
+    },
+    {
+      "detail": "480",
+      "name": "arc_count_k7",
+      "ok": true
+    },
+    {
+      "detail": "480 adjacent, 1290 by a 2-dipath",
+      "name": "two_dipath_cover_k7",
+      "ok": true
+    },
+    {
+      "detail": "480 arcs, 0 failures",
+      "name": "deletion_witnesses_k7",
+      "ok": true
+    },
+    {
+      "detail": "dicClique k equals the Cayley digraph on Lean indices",
+      "name": "lean_encoding_k8",
+      "ok": true
+    },
+    {
+      "detail": "S is disjoint from its inverses and avoids 1",
+      "name": "connection_set_k8",
+      "ok": true
+    },
+    {
+      "detail": "n=68",
+      "name": "oriented_k8",
+      "ok": true
+    },
+    {
+      "detail": "{9}",
+      "name": "outdeg_k8",
+      "ok": true
+    },
+    {
+      "detail": "612",
+      "name": "arc_count_k8",
+      "ok": true
+    },
+    {
+      "detail": "612 adjacent, 1666 by a 2-dipath",
+      "name": "two_dipath_cover_k8",
+      "ok": true
+    },
+    {
+      "detail": "612 arcs, 0 failures",
+      "name": "deletion_witnesses_k8",
+      "ok": true
+    },
+    {
+      "detail": "2096",
+      "name": "witness_total",
+      "ok": true
+    },
+    {
+      "detail": "Table 1 is the translated identity witness of Section 4",
+      "name": "dc12_orbit_witnesses_are_family",
+      "ok": true
+    },
+    {
+      "detail": "dc12 = G_1 on the same vertex numbering",
+      "name": "dc12_equals_G1",
+      "ok": true
+    },
+    {
+      "detail": "witness box builds dc12",
+      "name": "dc12_matches_box",
+      "ok": true
+    },
+    {
+      "detail": "no oriented colouring of dc12 with 11 colours",
+      "name": "dc12_chi",
+      "ok": true
+    },
+    {
+      "detail": "{10}",
+      "name": "dc12_chi_minus_arc",
+      "ok": true
+    },
+    {
+      "detail": "i -> i + 1 on u and v",
+      "name": "dc12_rotation_automorphism",
+      "ok": true
+    },
+    {
+      "detail": "[6, 6, 6, 6]",
+      "name": "dc12_orbit_sizes",
+      "ok": true
+    },
+    {
+      "detail": "one representative per orbit",
+      "name": "dc12_orbit_reps",
+      "ok": true
+    },
+    {
+      "detail": "11 vertices reached",
+      "name": "dc12_cover_from_u_0",
+      "ok": true
+    },
+    {
+      "detail": "11 vertices reached",
+      "name": "dc12_cover_from_v_0",
+      "ok": true
+    },
+    {
+      "detail": "[True, True, True, True, True, True, True, True, True]",
+      "name": "dc12_witness_u_0_u_1",
+      "ok": true
+    },
+    {
+      "detail": "{1} set() {0} set()",
+      "name": "dc12_witness_sets_u_0_u_1",
+      "ok": true
+    },
+    {
+      "detail": "[True, True, True, True, True, True, True, True, True]",
+      "name": "dc12_witness_u_0_v_0",
+      "ok": true
+    },
+    {
+      "detail": "{6} set() {0} set()",
+      "name": "dc12_witness_sets_u_0_v_0",
+      "ok": true
+    },
+    {
+      "detail": "[True, True, True, True, True, True, True, True, True]",
+      "name": "dc12_witness_v_0_u_3",
+      "ok": true
+    },
+    {
+      "detail": "{3} set() {6} set()",
+      "name": "dc12_witness_sets_v_0_u_3",
+      "ok": true
+    },
+    {
+      "detail": "[True, True, True, True, True, True, True, True, True]",
+      "name": "dc12_witness_v_1_v_0",
+      "ok": true
+    },
+    {
+      "detail": "{6} set() {7} set()",
+      "name": "dc12_witness_sets_v_1_v_0",
+      "ok": true
+    },
+    {
+      "detail": "0 of 729",
+      "name": "order_four_none",
+      "ok": true
+    },
+    {
+      "detail": "59049",
+      "name": "rot12_total_checked",
+      "ok": true
+    },
+    {
+      "detail": "12 winners, iso=True, exact_chi=True",
+      "name": "rot12_all_winners_iso_dc12",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "group_k_max",
+      "note": "input_param: largest k with all triples checked",
+      "raw": "3"
+    },
+    {
+      "key": "k_max",
+      "note": "input_param: largest k with G_k audited",
+      "raw": "8"
+    },
+    {
+      "key": "literal_k_max",
+      "note": "input_param: largest k checked with the literal colouring definition",
+      "raw": "3"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "dc_witness_rows": "$u_0\\to u_1$ & $v_1$ & $v_3$ & $\\{u_1\\}$ & $\\{u_0\\}$ \\\\\n$u_0\\to v_0$ & $v_5$ & $u_5$ & $\\{v_0\\}$ & $\\{u_0\\}$ \\\\\n$v_0\\to u_3$ & $u_4$ & $v_1$ & $\\{u_3\\}$ & $\\{v_0\\}$ \\\\\n$v_1\\to v_0$ & $u_3$ & $u_1$ & $\\{v_0\\}$ & $\\{v_1\\}$ \\\\",
+    "family_rows": "1 & 12 & 2 & 24 & 24 & 42 \\\\\n2 & 20 & 3 & 60 & 60 & 130 \\\\\n3 & 28 & 4 & 112 & 112 & 266 \\\\\n4 & 36 & 5 & 180 & 180 & 450 \\\\"
+  },
+  "values": {
+    "all_claims": {
+      "auxiliary": false,
+      "key": "all_claims",
+      "note": "all tracked results",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "arcs_checked": {
+      "auxiliary": false,
+      "key": "arcs_checked",
+      "note": "arcs with a checked witness",
+      "ratio": null,
+      "raw": "2096",
+      "tex": "2096",
+      "word": "two thousand ninety-six"
+    },
+    "compared_claims": {
+      "auxiliary": false,
+      "key": "compared_claims",
+      "note": "abstract/main Lean results exposed for comparison",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "dc_adj_pairs": {
+      "auxiliary": false,
+      "key": "dc_adj_pairs",
+      "note": "adjacent pairs of dc12",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "dc_arcs": {
+      "auxiliary": false,
+      "key": "dc_arcs",
+      "note": "arcs of dc12",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "dc_chi_drop": {
+      "auxiliary": false,
+      "key": "dc_chi_drop",
+      "note": "chi_o(dc12 - ab) for every arc ab",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "dc_dipath_pairs": {
+      "auxiliary": false,
+      "key": "dc_dipath_pairs",
+      "note": "non-adjacent pairs of dc12",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "dc_orbits": {
+      "auxiliary": false,
+      "key": "dc_orbits",
+      "note": "arc orbits of dc12 under rotation",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "dc_order": {
+      "auxiliary": false,
+      "key": "dc_order",
+      "note": "order of dc12",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "dc_others": {
+      "auxiliary": false,
+      "key": "dc_others",
+      "note": "vertices of dc12 other than a fixed one",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "dc_pairs": {
+      "auxiliary": false,
+      "key": "dc_pairs",
+      "note": "unordered pairs of dc12",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "four_graphs": {
+      "auxiliary": false,
+      "key": "four_graphs",
+      "note": "oriented graphs on four labelled vertices checked",
+      "ratio": null,
+      "raw": "729",
+      "tex": "729",
+      "word": "seven hundred twenty-nine"
+    },
+    "four_order": {
+      "auxiliary": false,
+      "key": "four_order",
+      "note": "order of the exhaustive small check",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "group_k_max": {
+      "auxiliary": false,
+      "key": "group_k_max",
+      "note": "input_param: largest k with all triples checked",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "k_max": {
+      "auxiliary": false,
+      "key": "k_max",
+      "note": "input_param: largest k with G_k audited",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "lean_claims": {
+      "auxiliary": false,
+      "key": "lean_claims",
+      "note": "tracked results checked by Lean",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "literal_arcs": {
+      "auxiliary": false,
+      "key": "literal_arcs",
+      "note": "deletions checked with the literal definition",
+      "ratio": null,
+      "raw": "196",
+      "tex": "196",
+      "word": "one hundred ninety-six"
+    },
+    "literal_k_max": {
+      "auxiliary": false,
+      "key": "literal_k_max",
+      "note": "input_param: largest k checked with the literal colouring definition",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "main_claims": {
+      "auxiliary": false,
+      "key": "main_claims",
+      "note": "main results",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "main_lean": {
+      "auxiliary": false,
+      "key": "main_lean",
+      "note": "main results checked by Lean",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n_max": {
+      "auxiliary": false,
+      "key": "n_max",
+      "note": "order of G_{k_max}",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "rot12_abs_cliques": {
+      "auxiliary": false,
+      "key": "rot12_abs_cliques",
+      "note": "rho-invariant absolute oriented cliques of order 12",
+      "ratio": null,
+      "raw": "26474",
+      "tex": "26{,}474",
+      "word": "twenty-six thousand four hundred seventy-four"
+    },
+    "rot12_dc_count": {
+      "auxiliary": false,
+      "key": "rot12_dc_count",
+      "note": "rho-invariant deeply critical oriented cliques of order 12 (all isomorphic to D_12)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "rot12_graphs": {
+      "auxiliary": false,
+      "key": "rot12_graphs",
+      "note": "simultaneous-rotation-invariant oriented graphs on 12 vertices",
+      "ratio": null,
+      "raw": "59049",
+      "tex": "59{,}049",
+      "word": "fifty-nine thousand forty-nine"
+    },
+    "supporting_lemmas_lean": {
+      "auxiliary": false,
+      "key": "supporting_lemmas_lean",
+      "note": "supporting lemmas checked by Lean",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "written_claims": {
+      "auxiliary": false,
+      "key": "written_claims",
+      "note": "results proved by hand only",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    }
+  }
+}

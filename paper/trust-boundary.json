@@ -1,0 +1,584 @@
+{
+  "schema_version": 2,
+  "paper_title": "Deeply Critical Oriented Cliques of Orders 12 and 8k + 4: Disproof of the Only-If Direction of Conjecture 4 of arXiv:2103.17140v1",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "DeeplyCriticalOrientedClique",
+    "root_module": "DeeplyCriticalOrientedClique.Verify",
+    "verify_file": "DeeplyCriticalOrientedClique/Verify.lean",
+    "axioms_out": "DeeplyCriticalOrientedClique/axioms.out",
+    "receipt_json": "DeeplyCriticalOrientedClique/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "DeeplyCriticalOrientedClique.lean": "075add9e147e86780f80e5edd469d22be20b96b114936a035a6799c481550029",
+      "DeeplyCriticalOrientedClique/Basic.lean": "e55a31f361bba1aeb47c177a2e4f38aed9e5ef4b0e3a9bdf4eea7fc8b8cfa938",
+      "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b",
+      "DeeplyCriticalOrientedClique/Verify.lean": "0af063fb7c7696ff5bad9334268ee47b17c2886bf072a0805caa72bc786c3518"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "f66093c42b9137d14b6873cfabcabe07fec7c3e8e1d010e1c48276a9e429c29f",
+      "lakefile_stanzas": "fe857d0dc8c514d8f790827033aa9fe0f0bb9246366bf27bf4cd1de1a89771f0"
+    },
+    "snapshot_json": "trust-snapshot.json",
+    "closure_code_signatures": {
+      "DeeplyCriticalOrientedClique.lean": {
+        "code_sha256": "600692f201307a10273b96a672b4fa9b47222c196ec76b4bb1094320087e5c3a",
+        "code_lines": 3,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "DeeplyCriticalOrientedClique/Basic.lean": {
+        "code_sha256": "4d712b9237a5fcb26a24c0b81a77f9b34a27da72baccb9aeeaeceaa6975a5fe2",
+        "code_lines": 836,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            42,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "decl_doc"
+          ],
+          [
+            146,
+            false,
+            "decl_doc"
+          ],
+          [
+            202,
+            false,
+            "decl_doc"
+          ],
+          [
+            208,
+            false,
+            "mod_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            274,
+            false,
+            "decl_doc"
+          ],
+          [
+            342,
+            false,
+            "decl_doc"
+          ],
+          [
+            351,
+            false,
+            "decl_doc"
+          ],
+          [
+            405,
+            false,
+            "decl_doc"
+          ],
+          [
+            440,
+            false,
+            "decl_doc"
+          ],
+          [
+            452,
+            false,
+            "mod_doc"
+          ],
+          [
+            555,
+            false,
+            "decl_doc"
+          ],
+          [
+            690,
+            false,
+            "mod_doc"
+          ],
+          [
+            690,
+            false,
+            "decl_doc"
+          ],
+          [
+            810,
+            false,
+            "decl_doc"
+          ],
+          [
+            825,
+            false,
+            "decl_doc"
+          ],
+          [
+            831,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "DeeplyCriticalOrientedClique/Defs.lean": {
+        "code_sha256": "eecd4fbf9a7c134197e58daf3b81bd8867fb74b0d4c6a007d0bb00113e06a38d",
+        "code_lines": 33,
+        "doc_slots": [
+          [
+            1,
+            false,
+            "mod_doc"
+          ],
+          [
+            3,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "DeeplyCriticalOrientedClique/Verify.lean": {
+        "code_sha256": "b9b672a6cc1a69fd15c8c7e7d94e71bfc6d3a03775c6ea2dedb864f16d788fdd",
+        "code_lines": 10,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "DeeplyCriticalOrientedClique.IsEven",
+      "role": "core",
+      "prose_ref": "Definitions (Section 2)",
+      "note": "$n$ is even: $n = 2m$ for some natural number $m$."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.IsOrientedGraph",
+      "role": "core",
+      "prose_ref": "Oriented graphs (Definition 5)",
+      "note": "An irreflexive, antisymmetric arc relation on $\\mathrm{Fin}\\,n$."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.IsOrientedColoring",
+      "role": "core",
+      "prose_ref": "Oriented colourings (Definition 5)",
+      "note": "A map to $\\mathrm{Fin}\\,k$ satisfying clauses (i) and (ii) of Definition 5."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
+      "role": "core",
+      "prose_ref": "Absolute oriented cliques (Definition 5)",
+      "note": "No oriented colouring with fewer than $n$ colours, that is $\\chi_o(G) = n$."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.deleteArc",
+      "role": "core",
+      "prose_ref": "Arc deletion $G - ab$ (Definition 5)",
+      "note": "The arc relation with the single arc $a \\to b$ removed."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "role": "core",
+      "prose_ref": "Deeply critical oriented cliques (Definition 6, Lemma 7)",
+      "note": "Oriented, absolute, and $G - ab$ has an oriented $(n - 2)$-colouring for every arc $ab$; by Lemma 7 this is $\\chi_o(G - ab) = \\chi_o(G) - 2$."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.dicClique",
+      "role": "core",
+      "prose_ref": "The digraphs $G_k$ (Section 4)",
+      "note": "$G_k$ on $\\mathrm{Fin}\\,(8k + 4)$: index $i < M$ is $r^i$ and $M + i$ is $r^i s$, with $M = 4k + 2$ and $m = 2k + 1$."
+    },
+    {
+      "name": "DeeplyCriticalOrientedClique.dc12",
+      "role": "core",
+      "prose_ref": "The oriented graph $D_{12}$ (Section 3)",
+      "note": "$u_i = i$ and $v_i = 6 + i$; arcs $u_i \\to u_{i+1}$, $u_i \\to v_i$, $v_i \\to u_{i+3}$, $v_{i+1} \\to v_i$."
+    }
+  ],
+  "sanity_witnesses": [
+    {
+      "decl": "DeeplyCriticalOrientedClique.Sanity.isEven_twelve_eq_true",
+      "expected_equality": "IsEven 12 = True",
+      "description": "Twelve is even, as used in Corollary 3."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.Sanity.dirC5_deeply_critical_eq_true",
+      "expected_equality": "IsDeeplyCriticalOrientedClique dirC5 = True",
+      "description": "The directed 5-cycle, a known odd example, satisfies the definition."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.Sanity.dirC3_deeply_critical_eq_false",
+      "expected_equality": "IsDeeplyCriticalOrientedClique dirC3 = False",
+      "description": "The directed triangle is not deeply critical, so the definition is not trivially true."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.Sanity.dicClique_two_deeply_critical_eq_true",
+      "expected_equality": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique (DeeplyCriticalOrientedClique.dicClique 2) = True",
+      "description": "Theorem 2 at k = 2, a deeply critical oriented clique of order 20."
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "C1",
+      "decl": "DeeplyCriticalOrientedClique.dc12_deeply_critical",
+      "applicability": "unconditional",
+      "assumptions_plain": "None; closed statement.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C2",
+      "decl": "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
+      "applicability": "instantiable",
+      "assumptions_plain": "$k$ is a natural number with $1 \\le k$.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.dicClique_deeply_critical_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C3",
+      "decl": "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
+      "applicability": "unconditional",
+      "assumptions_plain": "None; closed statement.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C4",
+      "decl": "DeeplyCriticalOrientedClique.orientedColoring_lift_deleteArc",
+      "applicability": "instantiable",
+      "assumptions_plain": "$A$ is an oriented graph on $\\mathrm{Fin}\\,n$ with an arc $a \\to b$ and $A - ab$ admits an oriented $k$-colouring.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.orientedColoring_lift_deleteArc_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C8",
+      "decl": "DeeplyCriticalOrientedClique.deleteArc_not_colorable_below",
+      "applicability": "instantiable",
+      "assumptions_plain": "$A$ is an oriented graph and absolute oriented clique on $\\mathrm{Fin}\\,n$ with an arc $a \\to b$, and $k < n - 2$.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.deleteArc_not_colorable_below_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C5",
+      "decl": "DeeplyCriticalOrientedClique.absolute_of_twoDipath",
+      "applicability": "instantiable",
+      "assumptions_plain": "$A$ is a relation on $\\mathrm{Fin}\\,n$ in which every two distinct vertices are adjacent or joined by a directed path of length $2$.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.absolute_of_twoDipath_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C6",
+      "decl": "DeeplyCriticalOrientedClique.coloring_of_witness",
+      "applicability": "instantiable",
+      "assumptions_plain": "$A$ is an oriented graph on $\\mathrm{Fin}\\,n$ with an arc $a \\to b$ and vertices $x, y$ satisfying the nine witness conditions of Section 2.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.coloring_of_witness_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C7",
+      "decl": "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one",
+      "applicability": "instantiable",
+      "assumptions_plain": "$x$ and $y$ are vertices of $\\mathrm{Fin}\\,12$.",
+      "witness_status": "verified",
+      "witness_decl": "DeeplyCriticalOrientedClique.Sanity.dc12_iff_dicClique_one_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
+      "trap": "nat_sub",
+      "operand_key": "n - 2",
+      "guarded_obligation": "2 <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Quantified over arcs $a \\to b$: any oriented graph with an arc has two distinct vertices, so $n \\ge 2$ whenever the clause applies (for $D_{12}$ and $G_k$, $n = 8k + 4 \\ge 12$)."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dicClique",
+      "trap": "nat_mod",
+      "operand_key": "(x.val + t) % M",
+      "guarded_obligation": "1 <= M",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arcs inside the first copy of $\\mathbb{Z}_M$ ($M = 4k + 2$): reduction modulo $M$ is the intended arithmetic of $\\mathbb{Z}_M$, and $M \\ge 2$ for every $k$."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dicClique",
+      "trap": "nat_mod",
+      "operand_key": "(x.val + m) % M",
+      "guarded_obligation": "1 <= M",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Cross arcs with shift $m = 2k + 1$: reduction modulo $M = 4k + 2$ is the intended arithmetic of $\\mathbb{Z}_M$, and $M \\ge 2$ for every $k$."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dicClique",
+      "trap": "nat_mod",
+      "operand_key": "x.val % M",
+      "guarded_obligation": "1 <= M",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arcs inside the second copy: reduces stored index $M + i$ to $i \\in \\mathbb{Z}_M$, with $M = 4k + 2 \\ge 2$ for every $k$."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dicClique",
+      "trap": "nat_mod",
+      "operand_key": "(y.val + t) % M",
+      "guarded_obligation": "1 <= M",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arcs inside the second copy: reduces $M + j + t$ into $\\mathbb{Z}_M$, with $M = 4k + 2 \\ge 2$ for every $k$."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dc12",
+      "trap": "nat_mod",
+      "operand_key": "(x.val + 1) % 6",
+      "guarded_obligation": "1 <= 6",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arc $u_i \\to u_{i+1}$: reduction modulo $6$ is the intended arithmetic of $\\mathbb{Z}_6$ (literal modulus $6 \\ne 0$)."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dc12",
+      "trap": "nat_mod",
+      "operand_key": "(x.val + 3) % 6",
+      "guarded_obligation": "1 <= 6",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arc $v_i \\to u_{i+3}$: reduction modulo $6$ applied to stored index $6 + i$ (literal modulus $6 \\ne 0$)."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dc12",
+      "trap": "nat_mod",
+      "operand_key": "x.val % 6",
+      "guarded_obligation": "1 <= 6",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arc $v_j \\to v_i$ ($j \\equiv i + 1 \\bmod 6$): reduces stored index $6 + j$ to $j \\in \\mathbb{Z}_6$ (literal modulus $6 \\ne 0$)."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.dc12",
+      "trap": "nat_mod",
+      "operand_key": "(y.val + 1) % 6",
+      "guarded_obligation": "1 <= 6",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Arc $v_j \\to v_i$ ($j \\equiv i + 1 \\bmod 6$): reduces $(6 + i) + 1$ to $i + 1 \\equiv j \\in \\mathbb{Z}_6$ (literal modulus $6 \\ne 0$)."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.deleteArc_not_colorable_below",
+      "trap": "nat_sub",
+      "operand_key": "n - 2",
+      "guarded_obligation": "2 <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Hypotheses include orientation and an arc $a \\to b$ on $\\mathrm{Fin}\\,n$, forcing distinct endpoints $a \\ne b$ and hence $n \\ge 2$, so $n - 2$ never truncates."
+    },
+    {
+      "decl": "DeeplyCriticalOrientedClique.coloring_of_witness",
+      "trap": "nat_sub",
+      "operand_key": "n - 2",
+      "guarded_obligation": "2 <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Hypotheses include orientation and an arc $a \\to b$ with witnesses $x, y$ on $\\mathrm{Fin}\\,n$, forcing four distinct vertices ($n \\ge 4 \\ge 2$), so $n - 2$ never truncates."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "C1",
+      "tex_label": "thm:dc12",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "The 12-vertex oriented graph $D_{12}$ (vertices $u_i, v_i$ for $i \\in \\mathbb{Z}_6$; arcs $u_i \\to u_{i+1}$, $u_i \\to v_i$, $v_i \\to u_{i+3}$, $v_{i+1} \\to v_i$) is a deeply critical oriented clique of order 12.",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.dc12_deeply_critical",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": [],
+      "short_title": "$D_{12}$ is a deeply critical oriented clique of order 12"
+    },
+    {
+      "id": "C2",
+      "tex_label": "thm:family",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every $k \\ge 1$ the Cayley digraph $G_k$ of the dicyclic group $\\mathrm{Dic}_{2k+1}$ with connection set $\\{r, \\dots, r^k, s\\}$ is a deeply critical oriented clique of order $8k + 4$.",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": [],
+      "short_title": "$G_k$ is a deeply critical oriented clique of order $8k + 4$"
+    },
+    {
+      "id": "C3",
+      "tex_label": "cor:disproof",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "The \"only if\" direction of Conjecture 4 of arXiv:2103.17140v1 fails: not every even order $n \\ge 2$ forbids deeply critical oriented cliques.",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": [],
+      "short_title": "Conjecture 4 fails: not every even order forbids examples"
+    },
+    {
+      "id": "C4",
+      "tex_label": "lem:drop",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every arc $ab$ of an oriented graph $G$ and every $k \\ge 0$, if $G - ab$ admits an oriented $k$-colouring then $G$ admits an oriented $(k + 2)$-colouring.",
+      "short_title": "Lifting a colouring across one deleted arc",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.orientedColoring_lift_deleteArc",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C8",
+      "tex_label": "cor:drop-abs",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If $G$ is an absolute oriented clique of order $n$ and $ab$ is an arc of $G$, then $G - ab$ admits no oriented $k$-colouring for any $k < n - 2$.",
+      "short_title": "Arc-deletion lower bound for absolute cliques",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.deleteArc_not_colorable_below",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C5",
+      "tex_label": "lem:clique",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every digraph $G$ on $n$ vertices in which every two distinct vertices are adjacent or joined by a directed path of length 2, $G$ admits no oriented $k$-colouring for any $k < n$.",
+      "short_title": "Two-dipath criterion for absolute cliques",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.absolute_of_twoDipath",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C6",
+      "tex_label": "lem:witness",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If an arc $ab$ of an oriented graph $G$ of order $n$ has vertices $x, y$ satisfying the nine witness conditions of Section 2, then $G - ab$ admits an oriented $(n - 2)$-colouring.",
+      "short_title": "Deletion-witness lemma",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.coloring_of_witness",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C7",
+      "tex_label": "prop:dc12-g1",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "$D_{12}$ coincides, vertex for vertex, with $G_1$.",
+      "tier": "lean_kernel",
+      "lean_decl": "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Quot.sound; definitions of Sections 3 and 4.",
+      "artifact_ids": [],
+      "short_title": "$D_{12}$ equals $G_1$"
+    }
+  ]
+}
