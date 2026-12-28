@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "paper_title": "Deeply Critical Oriented Cliques of Orders 12 and 8k + 4: Disproof of the Only-If Direction of Conjecture 4 of arXiv:2103.17140v1",
+  "paper_title": "Dicyclic Deeply Critical Oriented Cliques of Order 8k+4 for Positive Integers k",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
     "leandir": "lean",
     "target": "DeeplyCriticalOrientedClique",
-    "root_module": "DeeplyCriticalOrientedClique.Verify",
+    "root_module": "DeeplyCriticalOrientedClique",
     "verify_file": "DeeplyCriticalOrientedClique/Verify.lean",
     "axioms_out": "DeeplyCriticalOrientedClique/axioms.out",
     "receipt_json": "DeeplyCriticalOrientedClique/receipt.json",
@@ -16,8 +16,7 @@
     "closure_hashes": {
       "DeeplyCriticalOrientedClique.lean": "075add9e147e86780f80e5edd469d22be20b96b114936a035a6799c481550029",
       "DeeplyCriticalOrientedClique/Basic.lean": "e55a31f361bba1aeb47c177a2e4f38aed9e5ef4b0e3a9bdf4eea7fc8b8cfa938",
-      "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b",
-      "DeeplyCriticalOrientedClique/Verify.lean": "0af063fb7c7696ff5bad9334268ee47b17c2886bf072a0805caa72bc786c3518"
+      "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b"
     },
     "config_hashes": {
       "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -206,20 +205,6 @@
         "has_guard_msgs": false,
         "unclosed_comment": false,
         "unclosed_string": false
-      },
-      "DeeplyCriticalOrientedClique/Verify.lean": {
-        "code_sha256": "b9b672a6cc1a69fd15c8c7e7d94e71bfc6d3a03775c6ea2dedb864f16d788fdd",
-        "code_lines": 10,
-        "doc_slots": [
-          [
-            2,
-            false,
-            "mod_doc"
-          ]
-        ],
-        "has_guard_msgs": false,
-        "unclosed_comment": false,
-        "unclosed_string": false
       }
     }
   },
@@ -246,7 +231,7 @@
       "name": "DeeplyCriticalOrientedClique.IsAbsoluteOrientedClique",
       "role": "core",
       "prose_ref": "Absolute oriented cliques (Definition 5)",
-      "note": "No oriented colouring with fewer than $n$ colours, that is $\\chi_o(G) = n$."
+      "note": "No oriented colouring uses fewer than $n$ colours. For an oriented graph this is equivalent to $\\chi_o(G) = n$."
     },
     {
       "name": "DeeplyCriticalOrientedClique.deleteArc",
