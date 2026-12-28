@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
+repository-code: "https://github.com/mathdiscoveries/arxiv-2103-17140-deeply-critical-oriented-clique"
 abstract: >-
   Self-contained zero-Mathlib pure-kernel Lean 4 (v4.35.0) formalization
   refuting Conjecture 4 of Duffy, Pavan, Sandeep, and Sen (arXiv:2103.17140v1,
@@ -25,4 +26,3 @@ abstract: >-
   group Dic_{2k+1} is a deeply critical oriented clique of even order 8k + 4
   (starting with the 12-vertex counterexample dc12 at k = 1). Generated and
   checked by AI systems. No human mathematician has yet refereed the proof.
-repository-code: "https://github.com/mathdiscoveries/arxiv-2103-17140-deeply-critical-oriented-clique"

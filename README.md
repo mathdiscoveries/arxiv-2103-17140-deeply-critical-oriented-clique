@@ -1,7 +1,7 @@
 # Disproof of Conjecture 4 of arXiv:2103.17140v1 (`DeeplyCriticalOrientedClique`)
 
 Self-contained zero-Mathlib pure-kernel Lean 4 (`v4.35.0`) formalization refuting Conjecture 4 of
-C. Duffy, Pavan P D, R. B. Sandeep, and S. Sen, *On Deeply Critical Oriented Cliques*,
+Christopher Duffy, Pavan P D, R. B. Sandeep, and Sagnik Sen, *On Deeply Critical Oriented Cliques*,
 [arXiv:2103.17140v1](https://arxiv.org/abs/2103.17140v1) (2021): "There exists a deeply critical
 oriented clique of order $n$, if and only if $n$ is odd, $n \ge 5$, and $n \neq 7$."
 
@@ -70,39 +70,61 @@ uses `[propext, Quot.sound]` only).
 
 ## Prior Work
 
-- **C. Duffy, Pavan P D, R. B. Sandeep, and S. Sen**, *On Deeply Critical Oriented Cliques*,
+- **Christopher Duffy, Pavan P D, R. B. Sandeep, and Sagnik Sen**, *On Deeply Critical Oriented Cliques*,
   arXiv:2103.17140v1 (2021) (`https://arxiv.org/abs/2103.17140v1`): states Conjecture 4, proves
   existence for all odd $n \ge 9$ (Theorem 3; the directed $5$-cycle covers $n = 5$), and proves that
   no even-order circulant oriented clique is deeply critical (Theorem 5).
-- **C. Duffy, Pavan P D, R. B. Sandeep, and S. Sen**, *On deeply critical oriented cliques*,
+  The introductory definitions are on pp. 1–2. The bound of two on the drop in oriented
+  chromatic number after deleting an arc appears on p. 2 and is used in §2, p. 6.
+- **Christopher Duffy, Pavan P D, R. B. Sandeep, and Sagnik Sen**, *On deeply critical oriented cliques*,
   *Journal of Graph Theory* **104**(1), 150–159 (2023), doi:10.1002/jgt.22953, Zbl 1522.05111:
   published journal version (abstract, zbMATH metadata, and companion repository `rbsandeep/dcoc`
   inspected; paywalled full text not read).
 
-Related work found in the logged literature search (companion archive:
-https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique); in the material
-inspected (full texts where marked, otherwise abstracts or reviews), none of it constructs an
-even-order deeply critical oriented clique or refutes Conjecture 4:
+- **Devi Imulia Dian Primaskun, Christopher Duffy, and Sanming Zhou**, *On the Existence of Deeply
+  Critical Oriented Cliques of Even Order*, talk abstract, 69th Annual Meeting of the Australian
+  Mathematical Society (AustMS 2025), [conference booklet](https://austms2025.org.au/assets/files/AustMS2025%20conference%20booklet.pdf)
+  (December 2025), p. 96: earlier announcement of a disproof of Conjecture 4 by a family of Cayley
+  graphs of a non-abelian group of even order that are deeply critical oriented cliques. It also
+  announces that no normal Cayley graph of even order is one. It names neither the group nor the
+  orders, so whether that family overlaps `dicClique k` cannot be determined from it. The
+  construction here was found independently; the first literature searches missed the announcement,
+  and the abstract was read on 26 December 2026.
+- **William F. Klostermeyer and Gary MacGillivray**, *Analogues of cliques for oriented coloring*,
+  Discuss. Math. Graph Theory 24 (2004), doi:10.7151/dmgt.1237. The characterization for oriented
+  graphs was read in Theorem 1 of each of the Duffy and Dybizbański papers.
+- **Janusz Dybizbański, Pascal Ochem, Alexandre Pinlou, and Andrzej Szepietowski**, *Oriented cliques
+  and colorings of graphs with low maximum degree*, *Discrete Math.* **343** (2020), 111829,
+  doi:10.1016/j.disc.2020.111829: Figure 4 is the graph `dc12` with the letters $u$ and $v$
+  exchanged, and Lemma 18 proves that it is an absolute oriented clique. The paper does not discuss
+  deep criticality, which `dc12_deeply_critical` adds. Theorem 1 there quotes the criterion for oriented graphs behind
+  `absolute_of_twoDipath` from Klostermeyer and MacGillivray (2004). The first searches missed this
+  paper too.
 
-- **O. V. Borodin, D. Fon-Der-Flaass, A. V. Kostochka, A. Raspaud, and E. Sopena**, *On deeply
+Other related work found in the logged literature search (companion archive:
+https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique); in the material
+inspected (full texts where marked, otherwise abstracts or reviews), none of the works below
+constructs an even-order deeply critical oriented clique or refutes Conjecture 4:
+
+- **Oleg V. Borodin, Dmitri G. Fon-Der-Flaass, Alexandr V. Kostochka, André Raspaud, and Éric Sopena**, *On deeply
   critical oriented graphs*, *J. Combin. Theory Ser. B* **81**(1), 150–155 (2001),
   doi:10.1006/jctb.2000.1984, Zbl 1025.05024: introduces deeply critical oriented graphs and
   constructs an infinite odd-order family $2 \cdot 3^m - 1$.
-- **S. Bandopadhyay, S. Sen, and S. Taruni**, *Large planar $(n, m)$-cliques*,
+- **Susobhan Bandopadhyay, Sagnik Sen, and S. Taruni**, *Large planar $(n, m)$-cliques*,
   arXiv:2409.05678 (2024): cites Borodin et al. (2001) and Duffy et al. (2023) for deeply critical
   oriented graphs; no even-order construction.
-- **T. Das, S. Sen, and S. Taruni**, *On fundamental results for pushable homomorphisms of
+- **Tapas Das, Pavan P D, Sagnik Sen, and S. Taruni**, *On fundamental results for pushable homomorphisms of
   oriented graphs*, arXiv:2310.07227 (2023) / *An Update on Pushable Homomorphisms*,
   doi:10.1007/978-3-032-17156-6_12 (2026): mentions deeply critical oriented graphs only as
   background.
-- **S. S. Das, S. Nandi, and S. Sen**, *The oriented relative clique number of triangle-free planar
-  graphs is 10*, arXiv:2208.10188 (2022): studies triangle-free
-  planar relative clique numbers; mentions Borodin et al. (2001) in historical background.
-- **S. Nandi, S. Sen, and S. Taruni**, *On coloring parameters of triangle-free planar $(n, m)$-graphs*,
+- **Soura Sena Das, Soumen Nandi, and Sagnik Sen**, *On homomorphism related parameters of
+  oriented triangle-free planar graphs*, arXiv:2208.10188 (2022), revised as arXiv:2208.10188v2 (3 July 2026). The passage citing Borodin
+  et al. and Duffy et al. mentions deeply critical oriented graphs as background.
+- **Soumen Nandi, Sagnik Sen, and S. Taruni**, *On coloring parameters of triangle-free planar $(n, m)$-graphs*,
   *Graphs Combin.* **40**(6) (2024), Article 117, arXiv:2306.08052, doi:10.1007/s00373-024-02851-z:
   studies coloring parameters of triangle-free planar $(n, m)$-graphs (distinct from arXiv:2208.10188).
-- **S. Das, K. K. Dey, Pavan P D, and S. Sen**, *Counting the minimum number of arcs in an oriented
-  graph having weak diameter 2*, arXiv:2304.00742v2 (2024): cites deeply critical oriented graphs
+- **Sandip Das, Koushik Kumar Dey, Pavan P D, and Sagnik Sen**, *Counting the minimum number of arcs in an oriented
+  graph having weak diameter 2*, doi:10.1016/j.dam.2024.12.018 (2025), arXiv:2304.00742v2 (2024): cites deeply critical oriented graphs
   as background; no even-order example.
 
 Companion page and verification archive:
@@ -122,9 +144,9 @@ Companion page and verification archive:
   theorems and 4 public supporting lemmas (`orientedColoring_lift_deleteArc`,
   `deleteArc_not_colorable_below`, `absolute_of_twoDipath`, `coloring_of_witness`).
 - `DeeplyCriticalOrientedClique/Sanity.lean`: affirmative and negative tests for every domain
-  definition, the `dirC5` and order-2 / `dirC3` baseline checks, hypothesis-satisfiability
-  witnesses for parameterized compared theorems, and concrete instantiation witnesses for the 4
-  public supporting lemmas.
+  definition, the `dirC5` and order-2 / `dirC3` baseline checks, a hypothesis-satisfiability
+  witness for `dicClique_deeply_critical`, a concrete instance of each of the two parameterized
+  compared theorems, and concrete instantiation witnesses for the 4 public supporting lemmas.
 - `DeeplyCriticalOrientedClique/Verify.lean`: `#print axioms` audit for 8 explicitly listed
   declarations (4 compared theorems plus 4 public supporting lemmas).
 - `formalization.yaml`, `CITATION.cff`, `.zenodo.json`: package and archival metadata.
@@ -138,4 +160,4 @@ lake build DeeplyCriticalOrientedClique Challenge Solution DeeplyCriticalOriente
 To compare `Challenge` and `Solution` with the external Palomar `comparator` binary, run
 `comparator comparator.json` in this directory.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.

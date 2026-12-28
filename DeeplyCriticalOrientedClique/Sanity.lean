@@ -11,10 +11,11 @@ public import DeeplyCriticalOrientedClique
 # Sanity Tests & Hypothesis-Satisfiability Witnesses (`DeeplyCriticalOrientedClique.Sanity`)
 
 Affirmative and negative unit tests for every domain definition in `Challenge.lean`,
-the `arXiv:2103.17140v1` Section 1 baseline checks (`dirC5` is a deeply critical oriented
-clique; no order-2 deeply critical oriented clique exists; directed `C_3` is an absolute
-oriented clique that is not deeply critical), and hypothesis-satisfiability witnesses for all
-parameterized compared theorems.
+small-order checks related to `arXiv:2103.17140v1`, pp. 2–3 (`dirC5` is a deeply critical oriented
+clique; no order-2 deeply critical oriented clique exists; directed `C_3` is not a deeply
+critical oriented clique), a hypothesis-satisfiability witness for
+`dicClique_deeply_critical`, and a concrete instance of each of the two parameterized compared
+theorems.
 -/
 
 @[expose] public section
@@ -37,7 +38,7 @@ smallest among orders `n ≥ 2`, since orders 0 and 1 pass the predicate vacuous
 def dirC5 (x y : Fin 5) : Prop :=
   y.val = (x.val + 1) % 5
 
-/-- The directed 3-cycle `C_3`: an absolute oriented clique that is not deeply critical. -/
+/-- The directed 3-cycle `C_3`, which is not a deeply critical oriented clique. -/
 def dirC3 (x y : Fin 3) : Prop :=
   y.val = (x.val + 1) % 3
 
@@ -153,9 +154,9 @@ theorem dirC5_is_deeply_critical_oriented_clique :
     have h2 := congrArg Fin.val hyu
     rw [hv] at h1; rw [hy] at h2; dsimp at h1 h2; omega
 
-/-- Negative `IsDeeplyCriticalOrientedClique` test: directed `C_3` is an absolute oriented clique
-of order 3, but deleting an arc leaves a directed 2-path, which needs 3 colors (main.tex 51–52,
-58), and even one remaining arc rules out `3 - 2 = 1` color. -/
+/-- Negative `IsDeeplyCriticalOrientedClique` test: deleting an arc of the directed
+`C_3` leaves a directed 2-path, and even one remaining arc rules out an oriented coloring with
+`3 - 2 = 1` color. -/
 theorem not_deeply_critical_dirC3 : ¬ IsDeeplyCriticalOrientedClique dirC3 := by
   intro ⟨_, _, hcrit⟩
   obtain ⟨φ, h1, _⟩ := hcrit 0 1 rfl
@@ -214,9 +215,9 @@ theorem dicClique_deeply_critical_nonvacuous : ∃ (k : Nat) (_ : 1 ≤ k), True
 theorem dicClique_two_deeply_critical : IsDeeplyCriticalOrientedClique (dicClique 2) :=
   dicClique_deeply_critical 2 (by decide)
 
-/-- Binder-inhabitation witness for `dc12_iff_dicClique_one`: `Fin 12` is inhabited (`x = 0, y = 1`). -/
-theorem dc12_iff_dicClique_one_nonvacuous : ∃ (_x _y : Fin 12), True :=
-  ⟨0, 1, trivial⟩
+/-- Concrete instance of `dc12_iff_dicClique_one` at `x = 0`, `y = 1`. -/
+theorem dc12_iff_dicClique_one_nonvacuous : dc12 0 1 ↔ dicClique 1 0 1 :=
+  dc12_iff_dicClique_one 0 1
 
 /-! ### Concrete instantiation witnesses for the 4 public supporting lemmas -/
 
@@ -243,16 +244,12 @@ theorem deleteArc_not_colorable_below_nonvacuous :
     deleteArc_not_colorable_below dirC5 isOrientedGraph_dirC5 isAbsoluteOrientedClique_dirC5
       (a := 0) (b := 1) rfl 2 (by decide)⟩
 
-/-- Concrete instantiation witness for `absolute_of_twoDipath` on `dirC5`:
-every pair of distinct vertices in `dirC5` is adjacent or joined by a 2-dipath, so
-`dirC5` is an absolute oriented clique. -/
+/-- Concrete instance of `absolute_of_twoDipath` on `dirC5` at `k = 4 < 5`: every pair of
+distinct vertices in `dirC5` is adjacent or joined by a 2-dipath (proved in place), so
+`dirC5` admits no oriented 4-coloring. -/
 theorem absolute_of_twoDipath_nonvacuous :
-    ∃ (n : Nat) (A : Fin n → Fin n → Prop)
-      (_ : ∀ p q : Fin n, p ≠ q →
-        A p q ∨ A q p ∨ ∃ c : Fin n, (A p c ∧ A c q) ∨ (A q c ∧ A c p)),
-      IsAbsoluteOrientedClique A := by
-  have h2d : ∀ p q : Fin 5, p ≠ q →
-      dirC5 p q ∨ dirC5 q p ∨ ∃ c : Fin 5, (dirC5 p c ∧ dirC5 c q) ∨ (dirC5 q c ∧ dirC5 c p) := by
+    ¬ ∃ φ : Fin 5 → Fin 4, IsOrientedColoring dirC5 4 φ :=
+  absolute_of_twoDipath dirC5 (by
     intro p q hpq
     have hne : p.val ≠ q.val := fun h => hpq (Fin.ext h)
     have hp := p.isLt; have hq := q.isLt
@@ -264,8 +261,7 @@ theorem absolute_of_twoDipath_nonvacuous :
         · refine Or.inr (Or.inr ⟨⟨(p.val + 1) % 5, Nat.mod_lt _ (by decide)⟩, Or.inl ⟨rfl, ?_⟩⟩)
           dsimp [dirC5]; omega
         · refine Or.inr (Or.inr ⟨⟨(q.val + 1) % 5, Nat.mod_lt _ (by decide)⟩, Or.inr ⟨rfl, ?_⟩⟩)
-          dsimp [dirC5]; omega
-  exact ⟨5, dirC5, h2d, absolute_of_twoDipath dirC5 h2d⟩
+          dsimp [dirC5]; omega) 4 (by decide)
 
 /-- Concrete instantiation witness for `coloring_of_witness` on `dirC5` at
 arc `0 → 1` with witnesses `x = 2`, `y = 4`: `dirC5 - (0, 1)` admits an oriented 3-coloring. -/

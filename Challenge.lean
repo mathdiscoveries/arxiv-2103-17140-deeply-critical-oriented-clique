@@ -11,7 +11,7 @@ module
 Self-contained zero-Mathlib Lean 4 specification matching `DeeplyCriticalOrientedClique/Defs.lean`
 and matched by `Solution.lean` via `comparator.json`.
 
-Source: C. Duffy, Pavan P D, R. B. Sandeep, and S. Sen, *On Deeply Critical Oriented Cliques*,
+Source: Christopher Duffy, Pavan P D, R. B. Sandeep, and Sagnik Sen, *On Deeply Critical Oriented Cliques*,
 arXiv:2103.17140v1 (2021), Section 1 and Conjecture 4.
 -/
 
@@ -34,8 +34,8 @@ def IsOrientedColoring {n : Nat} (A : Fin n → Fin n → Prop) (k : Nat)
   (∀ x y, A x y → φ x ≠ φ y) ∧
   (∀ x y u v, A x y → A u v → φ x = φ v → φ y ≠ φ u)
 
-/-- `(Fin n, A)` is an absolute oriented clique if its oriented chromatic number equals `n`,
-i.e. it admits no oriented `k`-coloring for any `k < n`. -/
+/-- This predicate excludes oriented `k`-colorings for `k < n`. For an oriented graph
+this is equivalent to having oriented chromatic number `n`. -/
 def IsAbsoluteOrientedClique {n : Nat} (A : Fin n → Fin n → Prop) : Prop :=
   ∀ k, k < n → ¬ ∃ φ : Fin n → Fin k, IsOrientedColoring A k φ
 

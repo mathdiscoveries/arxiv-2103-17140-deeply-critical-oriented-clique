@@ -30,9 +30,9 @@
       "scheme": "url"
     },
     {
-      "identifier": "10.1002/jgt.22953",
+      "identifier": "https://arxiv.org/abs/2103.17140v1",
       "relation": "references",
-      "scheme": "doi"
+      "scheme": "url"
     },
     {
       "identifier": "10.1006/jctb.2000.1984",
@@ -43,6 +43,16 @@
       "identifier": "10.1007/s00373-024-02851-z",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.7151/dmgt.1237",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2020.111829",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ]
 }

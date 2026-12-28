@@ -1,94 +1,81 @@
 {
   "schema_version": 2,
-  "target": "DeeplyCriticalOrientedClique",
-  "spec_module": "Challenge",
-  "sources_sha256": "27bb89eab6f75f559617b780781c98c443494e18f3a3e7f68e406f4494f61f8c",
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "discipline": "pure-math",
+  "sources_sha256": "1abef973807582e7f4da5bf04cfbe3af5682d36d6c5c7766a07d6904b6253684",
   "scope": {
-    "axiom_reports": 4,
-    "specification_definitions": 0,
+    "axiom_reports": 8,
+    "specification_definitions": 8,
     "compared_theorems": 4,
-    "supporting": 0,
-    "note": "C1–C3 are main claims and C4 is a supporting identification among the four compared theorems, with the eight definitions forming the trusted definition surface."
+    "supporting": 4,
+    "note": "Verify.lean queries the four compared theorems and four supporting lemmas individually with #print axioms. The supporting lemmas are orientedColoring_lift_deleteArc, deleteArc_not_colorable_below, absolute_of_twoDipath and coloring_of_witness. The comparator also checks eight specification definitions. Private helpers, definitions and Sanity declarations have no individual queries in Verify.lean."
   },
-  "open_problems": [],
-  "external_hypotheses": [],
   "claims": [
     {
       "claim_id": "C1",
-      "lean_theorem": "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
+      "is_main": true,
       "informal_statement": "Conjecture 4 of arXiv:2103.17140v1 (\"There exists a deeply critical oriented clique of order n, if and only if n is odd, n >= 5, and n != 7\") is false: it is not true that no deeply critical oriented clique of even order n >= 2 exists.",
+      "lean_theorem": "DeeplyCriticalOrientedClique.not_no_even_deeply_critical_oriented_clique",
       "lean_statement_sha256": "f5edeb243f2582def060e554e086b2bdf5851b40bddd0c0a95b6750da01d0e6a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "Lean negates the entire exclusion over natural n ≥ 2, a witness to n = m + m and every binary relation on Fin n. The proof supplies n = 12, m = 6 and dc12_deeply_critical. This contradicts the necessary oddness in the forward implication of Conjecture 4. The lower bound belongs to the stated exclusion and the proof needs no classification of odd orders."
     },
     {
       "claim_id": "C2",
-      "lean_theorem": "DeeplyCriticalOrientedClique.dc12_deeply_critical",
+      "is_main": true,
       "informal_statement": "The explicit 12-vertex oriented graph dc12 (vertices u_i = i and v_i = 6 + i for i in Z/6, with arcs u_i -> u_{i+1}, u_i -> v_i, v_i -> u_{i+3}, and v_{i+1} -> v_i) is a deeply critical oriented clique of even order 12.",
+      "lean_theorem": "DeeplyCriticalOrientedClique.dc12_deeply_critical",
       "lean_statement_sha256": "f7a9ab3952637bb19da86b28d3eb142a802e559c94f122b8d1413855399c92c5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The two blocks of Fin 12 label u_i by i and v_i by 6 + i. The four branches give the forward first cycle, aligned crossing, return shifted by three and reverse second cycle. The proof uses dc12_iff_dicClique_one and extensionality to transfer dicClique_deeply_critical at k = 1. This gives orientation, exclusion of all smaller palettes and a ten-colouring after each deletion. The two-colour lift rules out fewer than ten. The order is 6 + 6."
     },
     {
       "claim_id": "C3",
-      "lean_theorem": "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
+      "is_main": true,
       "informal_statement": "For every integer k >= 1, the right-Cayley digraph G_k = Cay(Dic_{2k+1}, {r, r^2, ..., r^k, s}) of the dicyclic group Dic_{2k+1} of even order 8k + 4 is a deeply critical oriented clique, yielding an infinite family of even-order counterexamples to Conjecture 4 of arXiv:2103.17140v1 at every order n = 8k + 4 (12, 20, 28, 36, ...).",
+      "lean_theorem": "DeeplyCriticalOrientedClique.dicClique_deeply_critical",
       "lean_statement_sha256": "e0a09b9634dfeb5b02a44d6b46854d691950449b28e942485de155ae40edffb7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "Natural k with 1 ≤ k ranges over all positive integers. The two blocks of length M = 4k + 2 represent r^i and r^i s. The inverse coordinate maps, dicClique_iff_dicAdj and dicAdj_iff_mul_gen identify adjacency with right multiplication by r^t for 1 ≤ t ≤ k or by s. In the second block the rotation subtracts t and multiplication by s returns to the first block with shift 2k + 1. Lean proves orientation, the smaller-palette exclusion and a colouring for every deletion uniformly. The order 8k + 4 = 2M starts at 12 and increases by eight without bound, so each member contradicts the conjectured oddness.",
       "nonvacuous_witness": "DeeplyCriticalOrientedClique.Sanity.dicClique_deeply_critical_nonvacuous"
     },
     {
       "claim_id": "C4",
-      "lean_theorem": "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one",
+      "is_main": true,
       "informal_statement": "The explicit 12-vertex counterexample dc12 coincides vertex-for-vertex with the k = 1 member dicClique 1 of the infinite dicyclic family Cay(Dic_{2k+1}, {r, ..., r^k, s}).",
+      "lean_theorem": "DeeplyCriticalOrientedClique.dc12_iff_dicClique_one",
       "lean_statement_sha256": "3b29134c65b0c45352c32f67ee33d2e18622a07cbfe1329fb59a770264d8e4ca",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "nonvacuous_witness": "DeeplyCriticalOrientedClique.Sanity.dc12_iff_dicClique_one_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "At k = 1 both vertex types reduce to Fin 12, the block length is six and the shift is three. Each bounded step is necessarily one. Lean inserts this step in one direction and derives its value in the other, preserving both crossing rules. The iff covers every ordered pair under the same labels, which is precisely the stated vertex-for-vertex identification."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "DeeplyCriticalOrientedClique.IsDeeplyCriticalOrientedClique",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
       "kind": "nat_truncating_sub",
-      "file": "Challenge.lean",
-      "line": 54,
-      "justification": "For n = 0 or 1 the subtraction truncates to zero, but orientation leaves no arc to delete. C1 excludes these orders. At n = 2 the exact zero palette cannot receive a map from two vertices, and the empty graph fails absoluteness. For n ≥ 2 subtraction is ordinary, giving 10 at order 12 and 8k + 2 in the family."
+      "justification": "Natural subtraction truncates at zero. Orientation forces distinct endpoints on any arc, so every deletion under consideration has n ≥ 2. Below two there are no such arcs. At two the palette is empty and a map from Fin 2 is impossible. The family starts at twelve. The lower bound in deleteArc_not_colorable_below makes the deletion palette size the exact minimum whenever it is attained."
     },
     {
       "declaration": "DeeplyCriticalOrientedClique.dc12",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
       "kind": "modulo_operator",
-      "file": "Challenge",
-      "line": null,
-      "justification": "Six is positive. The half tests distinguish the two labels of each residue. Matching adds six to a lower label without wrap. Lower steps advance by one, the return advances by three and the upper source equals the successor of the target modulo six, so 6 → 11 crosses the cyclic boundary correctly."
+      "justification": "Remainders of natural labels modulo six remove the offset of the second block. The return from 6 + i lands at (i + 3) mod 6. For second-block endpoints 6 + i and 6 + j the last branch requires i = (j + 1) mod 6, including the reverse step across zero. The first cycle advances by one."
     },
     {
       "declaration": "DeeplyCriticalOrientedClique.dicClique",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
       "kind": "modulo_operator",
-      "file": "Challenge",
-      "line": null,
-      "justification": "M = 4k + 2 is positive even at k = 0. Fin (2M) and the half tests make each block index unique. The upper equality encodes a backward step without natural subtraction. For 1 ≤ t ≤ k, 2t < M, and 0 < m = M/2 < M, so neither zero steps nor reversed matching arcs slip in. At zero the step interval is empty and the theorem guard fails."
+      "justification": "M = 4k + 2 is positive for every natural k. Reducing M + i modulo M recovers i. The first block advances by t and the second block satisfies i ≡ j + t modulo M, giving target j ≡ i − t without natural subtraction. The two crossings preserve the index and shift it by 2k + 1 respectively. Both step bounds are inclusive."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": [],
+  "shipped_source_files": 5
 }
