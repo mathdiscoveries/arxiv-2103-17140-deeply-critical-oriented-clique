@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -172,7 +172,7 @@
       "path": "README.md",
       "source_sha256": "396882b1f4ca7d807884074dfe823ddcf4619c6de66bcfa7d03a70760a87cb53",
       "source_lines": 161,
-      "reader_sha256": "226e5deed7efb4c1834ff5e1418a5ce01d19445fdcbb62d000500048a4e7544b",
+      "reader_sha256": "bdaf84eee047d9939c5322fe989ce59d6efb1b34e2d28c86f51a772a68cfd36e",
       "reader_lines": 163,
       "summary": "reader checksum note added"
     },
