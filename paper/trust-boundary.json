@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Dicyclic Deeply Critical Oriented Cliques of Order 8k+4 for Positive Integers k",
+  "paper_title": "Disproof of even-order non-existence for deeply critical oriented cliques",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
@@ -16,7 +16,7 @@
     "closure_hashes": {
       "DeeplyCriticalOrientedClique.lean": "075add9e147e86780f80e5edd469d22be20b96b114936a035a6799c481550029",
       "DeeplyCriticalOrientedClique/Basic.lean": "e55a31f361bba1aeb47c177a2e4f38aed9e5ef4b0e3a9bdf4eea7fc8b8cfa938",
-      "DeeplyCriticalOrientedClique/Defs.lean": "99fb6e83289d03bfec4e7fab6eb426930aa21b09bf1b1308914570004e6a7c1b"
+      "DeeplyCriticalOrientedClique/Defs.lean": "d8d3e123dc8431212e7b3e996eb73208e6cb5d3739254421a08959c7375ee216"
     },
     "config_hashes": {
       "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
