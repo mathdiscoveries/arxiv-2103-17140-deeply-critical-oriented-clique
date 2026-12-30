@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Disproof of Conjecture 4 of arXiv:2103.17140v1 (Even-Order Deeply Critical Oriented Cliques)"
+  name: "Disproof of even-order non-existence for deeply critical oriented cliques"
   description: "Duffy, Pavan P D, Sandeep, and Sen (arXiv:2103.17140v1, Conjecture 4) conjectured that a deeply critical oriented clique of order n exists if and only if n is odd, n >= 5, and n != 7. Primaskun, Duffy, and Zhou announced a disproof by even-order Cayley graphs earlier (AustMS 2025 talk abstract, group and orders unstated). Independently, this zero-Mathlib pure-kernel Lean 4 package proves that for every k >= 1 the right-Cayley digraph G_k = Cay(Dic_{2k+1}, {r, r^2, ..., r^k, s}) of the dicyclic group is a deeply critical oriented clique of even order 8k + 4. The first member, dc12 = G_1, is the 12-vertex oriented clique of Dybizbański, Ochem, Pinlou, and Szepietowski (2020), here proved deeply critical. Other even orders are not covered. All 4 compared theorems (3 main results plus 1 supporting identification) are proved with zero sorry in the proved library, zero native_decide, and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2103-17140-deeply-critical-oriented-clique"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C15", "05C20", "05C25"]
 
 sources:
-  - title: "Disproof of Conjecture 4 of arXiv:2103.17140v1 (Even-Order Deeply Critical Oriented Cliques)"
+  - title: "Disproof of even-order non-existence for deeply critical oriented cliques"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25316552"

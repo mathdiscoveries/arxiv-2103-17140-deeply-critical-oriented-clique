@@ -1,4 +1,4 @@
-# Disproof of Conjecture 4 of arXiv:2103.17140v1 (`DeeplyCriticalOrientedClique`)
+# Disproof of even-order non-existence for deeply critical oriented cliques
 
 Self-contained zero-Mathlib pure-kernel Lean 4 (`v4.35.0`) formalization refuting Conjecture 4 of
 Christopher Duffy, Pavan P D, R. B. Sandeep, and Sagnik Sen, *On Deeply Critical Oriented Cliques*,

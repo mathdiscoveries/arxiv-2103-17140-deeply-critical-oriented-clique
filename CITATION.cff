@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "DeeplyCriticalOrientedClique: Pure-Kernel Lean 4 Disproof of arXiv:2103.17140v1 Conjecture 4"
+title: "Disproof of even-order non-existence for deeply critical oriented cliques"
 type: software
 authors:
   - family-names: Hughes
